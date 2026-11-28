@@ -1,0 +1,1341 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tư duy tỉnh thức</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-512.png">
+<meta name="apple-mobile-web-app-title" content="Tỉnh thức">
+<meta name="theme-color" content="#F2E2D5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400;1,500&subset=vietnamese&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Bảng 3 màu (Uyên chốt 28/11/2026, mệnh Hỏa): Xanh rừng #1D4A33 · Hồng mận #9E4F68 · Kem ấm #FAF0E6 */
+  --green:#1D4A33;--plum:#9E4F68;--cream:#FAF0E6;
+  --bg:var(--cream);--surface:#FFFBF7;--surface2:#F4E7DC;--text:#22302A;--muted:#6E6A63;--line:#E8D9CC;
+  --accent:var(--green);--accent-soft:#E4ECE5;--ok:var(--green);--ok-soft:#E4ECE5;--plum-soft:#F6E4E9;--plum-dark:#6E2F44;
+  --shadow:0 1px 3px rgba(60,40,30,.08);--fs:17px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:var(--fs)/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);
+  background:linear-gradient(180deg,#F2E2D5 0,var(--cream) 280px);min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body.big{--fs:19px}
+main{max-width:560px;margin:0 auto;padding:12px 16px 24px}
+header{max-width:560px;margin:0 auto;padding:14px 16px 0;display:flex;align-items:center;gap:10px}
+header b{font-size:17px;letter-spacing:.2px} header small{color:var(--muted);display:block;font-size:12.5px}
+body.focus header{display:none}
+section[hidden]{display:none!important}
+h2{font-size:21px;margin:8px 0 10px} h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+.small{font-size:14px;color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:12px 18px;font:inherit;font-size:16px;cursor:pointer;min-height:48px}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;width:100%}
+.btn.soft{background:var(--accent-soft);border-color:transparent;color:var(--green)}
+.btn.plum{background:var(--plum);border-color:var(--plum);color:#fff;font-weight:600;width:100%}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .btn{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 14px;font-size:15px;cursor:pointer;user-select:none}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+textarea,input,select{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;color:var(--text)}
+textarea{min-height:110px;resize:vertical}
+label{display:block;margin:10px 0 4px;font-weight:600;font-size:15px}
+/* Thẻ "Ngày n" – trời pastel, cầu vồng mờ */
+.dcard{position:relative;overflow:hidden;border-radius:22px;padding:26px 20px 24px;text-align:center;
+  background:linear-gradient(180deg,#F1DFD2 0%,#F8EDE4 55%,#FFFBF7 100%);box-shadow:0 2px 10px rgba(90,50,40,.10);border:1px solid #EEDDD0}
+.dcard:before{content:"";position:absolute;left:-30%;top:-55%;width:160%;height:120%;border-radius:50%;
+  background:radial-gradient(closest-side,transparent 71%,rgba(158,79,104,.16) 75%,rgba(158,79,104,.08) 80%,rgba(29,74,51,.10) 85%,rgba(29,74,51,.05) 90%,transparent 95%);pointer-events:none}
+.dcard:after{content:"";position:absolute;inset:0;background:radial-gradient(120px 60px at 20% 85%,rgba(255,255,255,.7),transparent),radial-gradient(160px 70px at 85% 90%,rgba(255,255,255,.6),transparent);pointer-events:none}
+.dcard>*{position:relative;z-index:1}
+.dcard .day{font-size:15px;color:var(--plum);letter-spacing:1px;margin-bottom:14px}
+.dcard .ttl{font-family:Lora,"Times New Roman",serif;font-weight:600;font-size:21px;letter-spacing:.1px;line-height:1.35;color:var(--green);margin:0 4px 16px}
+.dcard .ln{font-family:Lora,"Times New Roman",serif;font-style:italic;font-size:17px;color:var(--plum-dark);margin:8px 0}
+.dcard .src{font-size:12.5px;color:#6b7688;margin-top:14px}
+.breath{width:120px;height:120px;border-radius:50%;margin:14px auto 6px;background:radial-gradient(circle,#fff 0,#EFD3DC 70%);
+  box-shadow:0 0 0 8px rgba(255,255,255,.5);transform:scale(.7);transition:transform 4s ease-in-out;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--plum-dark)}
+.breath.in{transform:scale(1)} .breath.out{transform:scale(.7);transition-duration:6s}
+.quote{background:var(--surface2);border-radius:14px;padding:12px 14px;margin:8px 0;font-size:17px}
+.quote .who{font-size:13px;color:var(--muted);display:block}
+.note{background:var(--plum-soft);color:var(--plum-dark);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:15px}
+.good{background:var(--ok-soft);color:var(--green);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:15.5px}
+.model{border-left:4px solid var(--plum);background:#FFF7F8;border-radius:0 12px 12px 0;padding:9px 12px;margin:8px 0;font-size:16px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-weight:400;margin:0}
+.check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;border-radius:14px}
+.opt.right{background:var(--ok-soft);border-color:#9DB8A4} .opt.wrong{background:var(--plum-soft);border-color:#DDB0BE}
+.steps{display:flex;gap:6px;margin:4px 0 12px}
+.steps i{flex:1;height:5px;border-radius:5px;background:var(--line)} .steps i.on{background:var(--plum)}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.link{background:none;border:none;color:var(--accent);font:inherit;font-size:15px;padding:8px 4px;cursor:pointer}
+.garden{font-size:26px;line-height:1.5;letter-spacing:2px;word-break:break-all}
+.stat{display:flex;gap:10px} .stat div{flex:1;background:var(--surface2);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px}
+.list-item{border-top:1px solid var(--line);padding:10px 0}
+.list-item:first-child{border-top:none}
+.bar{height:10px;border-radius:10px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--plum)}
+nav#tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;background:rgba(255,251,247,.97);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav#tabbar button{flex:1;border:none;background:none;font:inherit;font-size:13px;color:var(--muted);padding:8px 0 10px;cursor:pointer}
+nav#tabbar button b{display:block;font-size:22px;font-weight:400}
+nav#tabbar button.on{color:var(--accent);font-weight:600}
+body.focus nav#tabbar{display:none}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--green);color:#fff;padding:10px 16px;border-radius:999px;font-size:15px;z-index:9;max-width:90vw;text-align:center}
+.leaf{position:fixed;top:-40px;font-size:26px;z-index:8;animation:fall 3.2s ease-in forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(220deg);opacity:.2}}
+details summary{cursor:pointer;color:var(--accent);font-size:15px;padding:6px 0}
+.raw{white-space:pre-wrap;font-size:15.5px;text-align:left;background:rgba(255,255,255,.65);border-radius:14px;padding:12px;margin-top:10px;max-height:55vh;overflow:auto}
+</style>
+</head>
+<body>
+<header>
+  <div style="font-size:28px">🌤️</div>
+  <div><b>Tư duy tỉnh thức</b><small>Mỗi ngày một lời nói tỉnh thức</small></div>
+</header>
+<main>
+
+<!-- CỔNG VÀO -->
+<section id="gate" hidden>
+  <div class="dcard" style="margin-top:8px">
+    <div class="ttl">Chào bạn đến với Tư duy tỉnh thức</div>
+    <div class="ln">Mỗi ngày 15 phút: lặng, hiểu, luyện lời nói, và soi lại mình.</div>
+  </div>
+  <div class="box" id="gLogin">
+    <h3 style="margin-top:0">Đã có mã?</h3>
+    <input id="gCode" placeholder="VD: TT2601" autocomplete="off" autocapitalize="characters">
+    <p class="small" id="gLoginMsg"></p>
+    <button class="btn main" id="gLoginBtn">Vào luyện tập</button>
+  </div>
+  <div class="box" id="gReg">
+    <h3 style="margin-top:0">Lần đầu đến đây</h3>
+    <label for="gName">Họ và tên</label>
+    <input id="gName" placeholder="VD: Nguyễn Thị Lan" autocomplete="name">
+    <p class="small" id="gRegMsg">Sau khi đăng ký, bạn chờ người tạo trang duyệt (thường trong ngày).</p>
+    <button class="btn main" id="gRegBtn">Đăng ký</button>
+  </div>
+  <div class="box" id="gWait" hidden>
+    <h3 style="margin-top:0" id="gWaitT">Đang chờ duyệt</h3>
+    <p>Mã của bạn: <b id="gWaitCode"></b> — hãy chụp màn hình để giữ mã.</p>
+    <p class="small" id="gWaitMsg">Khi được duyệt, mở lại trang này là vào được.</p>
+    <div class="row"><button class="btn soft" id="gWaitRe">Kiểm tra lại</button><button class="btn" id="gWaitOut">Dùng mã khác</button></div>
+  </div>
+</section>
+
+<!-- HÔM NAY -->
+<section id="home" hidden>
+  <p id="hHello" style="font-size:19px;font-weight:600;margin:6px 0 2px"></p>
+  <p id="hSub" style="font-family:Lora,'Times New Roman',serif;font-style:italic;font-size:16.5px;color:var(--plum-dark);margin:4px 0 0"></p>
+  <div class="box" id="hNameBox" hidden>
+    <label for="hName" style="margin-top:0">Mình nên gọi bạn là gì?</label>
+    <div class="row"><input id="hName" placeholder="Tên của bạn" style="flex:2"><button class="btn soft" id="hNameOk">Lưu</button></div>
+  </div>
+  <div id="hCard" style="margin:12px 0"></div>
+  <button class="btn main" id="hStart">Bắt đầu buổi hôm nay · 15 phút</button>
+  <p class="small" id="hSuggest" style="text-align:center"></p>
+  <div class="box">
+    <b>Lúc này mình…</b>
+    <div class="chips" id="hFeels"></div>
+    <label for="hOwn">…hoặc kể ngắn điều đang xảy ra</label>
+    <textarea id="hOwn" maxlength="400" style="min-height:84px" placeholder="VD: Khách hẹn 3 lần rồi lại nói để suy nghĩ thêm, mình thấy nản."></textarea>
+    <p class="small">Không ghi tên thật, số hợp đồng hay thông tin của khách.</p>
+    <button class="btn soft" id="hOwnGo" style="width:100%">Tìm bài luyện cho chuyện này</button>
+    <div id="hOwnRes"></div>
+  </div>
+  <div class="stat" id="hStat"></div>
+</section>
+
+<!-- LUYỆN: CHỌN CHỦ ĐỀ -->
+<section id="train" hidden>
+  <h2>Hôm nay mình muốn luyện gì?</h2>
+  <p class="small">Chọn 1 nhóm hoặc kết hợp. Không chọn gì cũng được.</p>
+  <div class="box">
+    <b>Theo kỹ thuật</b><div class="chips" id="cTech"></div>
+    <b>Theo lĩnh vực</b><div class="chips" id="cField"></div>
+    <b>Theo cảm xúc lúc này</b><div class="chips" id="cFeel"></div>
+    <p class="small" id="cCount"></p>
+    <button class="btn main" id="cGo">Bắt đầu</button>
+  </div>
+  <div class="row">
+    <button class="btn soft" id="cRand">🎲 Ngẫu nhiên</button>
+    <button class="btn soft" id="cWeak">🔁 Ôn chỗ hay vấp</button>
+  </div>
+  <div class="box">
+    <div class="topbar"><b>✍️ Tình huống của tôi</b><button class="link" id="mAddT">+ Thêm</button></div>
+    <p class="small">Câu thật mà khách, sếp hay đồng nghiệp đã nói. Không ghi tên, số hợp đồng hay thông tin cá nhân của ai.</p>
+    <div id="mForm" hidden>
+      <label for="mWho">Ai nói?</label>
+      <input id="mWho" placeholder="VD: Khách hàng, Cấp trên, TVV, chính mình">
+      <label for="mSay">Họ nói gì?</label>
+      <textarea id="mSay" placeholder="Chép nguyên câu họ nói" maxlength="400"></textarea>
+      <label for="mTech">Mình muốn luyện bằng kỹ thuật</label>
+      <select id="mTech"></select>
+      <div class="row" style="margin-top:10px"><button class="btn soft" id="mSave">Lưu tình huống</button><button class="btn" id="mCancel">Hủy</button></div>
+    </div>
+    <div id="mList"></div>
+  </div>
+</section>
+
+<!-- BUỔI TẬP -->
+<section id="sess" hidden>
+  <div class="topbar"><button class="link" id="sBack">‹ Bước trước</button><button class="link" id="sQuit">Thoát</button></div>
+  <div class="steps" id="sSteps"></div>
+  <div id="sBody"></div>
+</section>
+
+<!-- HÀNH TRÌNH -->
+<section id="jour" hidden>
+  <h2>Hành trình của mình</h2>
+  <div class="box">
+    <b>🌱 Vườn bình an</b>
+    <p class="small" id="gStage"></p>
+    <div class="garden" id="gGarden"></div>
+  </div>
+  <div class="stat" id="jStat"></div>
+  <div class="box">
+    <b>🔁 Chỗ mình hay vấp</b>
+    <div id="jErrs"></div>
+  </div>
+  <div class="box">
+    <b>📓 Nhật ký quán chiếu</b>
+    <p class="small">Chỉ lưu trên máy này, không gửi đi đâu.</p>
+    <div id="jJournal"></div>
+  </div>
+  <div class="box" id="jAcim" hidden></div>
+  <div class="box">
+    <b>⚙️ Cài đặt</b>
+    <div class="row" style="margin-top:8px"><button class="btn" id="fMinus">A−</button><button class="btn" id="fPlus">A+</button></div>
+    <label for="rHour">Nhắc luyện mỗi ngày lúc</label>
+    <div class="row"><select id="rHour" style="flex:2"></select><button class="btn soft" id="rAdd">Thêm vào lịch</button></div>
+    <details><summary>Đưa app ra màn hình chính iPhone</summary>
+      <p class="small">Mở trang bằng Safari → bấm nút Chia sẻ (ô vuông có mũi tên) → “Thêm vào MH chính” → Thêm. Làm vậy để Safari không tự xóa dữ liệu của bạn khi lâu không mở.</p></details>
+    <details id="adminBox"><summary>Dành cho người tạo trang</summary>
+      <input id="aKey" placeholder="Mã quản trị" autocomplete="off">
+      <div class="row" style="margin-top:8px"><button class="btn soft" id="aOk">Xác nhận</button></div>
+      <p class="small" id="aMsg"></p></details>
+    <div class="row" style="margin-top:10px"><button class="btn" id="pOut" hidden>Đăng xuất</button></div>
+    <p class="small" id="pInfo"></p>
+  </div>
+</section>
+
+<!-- NẠP BÀI ACIM (chỉ người tạo trang) -->
+<section id="acim" hidden>
+  <div class="topbar"><button class="link" id="acBack">‹ Quay lại</button></div>
+  <h2>📥 Nạp bài ACIM</h2>
+  <div class="box">
+    <div id="acProg"></div>
+  </div>
+  <div class="box">
+    <p class="small">Trong Zalo: bấm giữ tin bài tập → Sao chép → dán vào đây. Dán 1 bài hay nhiều bài cùng lúc đều được. App tự tách theo chữ “BÀI TẬP số:”.</p>
+    <textarea id="acRaw" style="min-height:180px" placeholder="Dán nội dung bài tập ở đây…"></textarea>
+    <label for="acNum">Nếu nội dung không có chữ “BÀI TẬP số:”, đây là bài số</label>
+    <input id="acNum" type="number" min="1" max="365" placeholder="VD: 47">
+    <button class="btn main" id="acParse" style="margin-top:10px">Tách bài</button>
+    <div id="acPrev"></div>
+  </div>
+  <div class="box">
+    <b>Đọc lại một bài</b>
+    <div class="row" style="margin-top:8px"><input id="acView" type="number" min="1" max="365" placeholder="Số bài" style="flex:1"><button class="btn soft" id="acViewBtn">Mở</button></div>
+    <div id="acViewOut"></div>
+  </div>
+</section>
+</main>
+
+<nav id="tabbar">
+  <button data-v="home" class="on"><b>🌅</b>Hôm nay</button>
+  <button data-v="train"><b>🧭</b>Luyện</button>
+  <button data-v="jour"><b>🌱</b>Hành trình</button>
+</nav>
+
+<script>
+/* NỘI DUNG – Tư duy tỉnh thức (Claude viết mới, không chép tài liệu có bản quyền).
+   Tên người trong tình huống đều là giả định. Bài ACIM KHÔNG nằm ở file này (chỉ lưu trong Google Sheet riêng của Uyên). */
+
+const FIELDS = {
+  nganhang: "🏦 Ngân hàng", baohiem: "🛡️ Bảo hiểm", dautu: "📈 Đầu tư", tindung: "💳 Tín dụng – thu nợ",
+  doinhom: "👥 Đội nhóm – tuyển dụng", captren: "🧭 Cấp trên – đồng nghiệp", banthan: "🪞 Chính mình", sankhau: "🎤 Đứng lớp – MC"
+};
+
+const FEELS = {
+  tuchoi: { n: "Mình đang bị từ chối", t: ["doikhung", "cauhoi", "dandat"] },
+  tuc: { n: "Mình đang tức, khó chịu", t: ["vitri", "doikhung", "cauhoi"] },
+  dunglop: { n: "Mình sắp đứng lớp, làm MC", t: ["neo", "dandat", "doikhung"] },
+  ghinhan: { n: "Mình thấy không được ghi nhận", t: ["vitri", "cauhoi", "muctieu"] },
+  roi: { n: "Mình đang rối, nhiều việc", t: ["muctieu", "cauhoi", "neo"] },
+  muonhieu: { n: "Mình muốn hiểu một người", t: ["kenh", "thiencam", "vitri"] }
+};
+
+const TECHS = [
+ { id: "cauhoi", ic: "🔍", n: "Câu hỏi chính xác",
+   y: "Khi nói, ai cũng rút gọn trải nghiệm: bỏ bớt chi tiết, gán nghĩa, nói quá chung. Câu hỏi chính xác giúp lấy lại phần bị rút gọn, thay vì đoán ý hay cãi lại.",
+   c: ["Nghe từ nói quá chung: ai cũng, luôn luôn, không bao giờ, toàn là", "Nghe phần bị bỏ sót: đắt so với gì? không ổn ở điểm nào?", "Nghe chỗ gán nghĩa: “việc A nghĩa là B”", "Hỏi lại nhẹ nhàng: “Cụ thể là…”, “So với…”, “Điều gì khiến…”"],
+   vd: { say: "Bảo hiểm toàn lừa đảo.", bad: "Không phải đâu anh, bên em uy tín lắm.", good: "Anh từng gặp trường hợp cụ thể nào khiến anh thấy vậy không ạ?" },
+   bay: "Hỏi dồn liên tục sẽ thành tra hỏi. Một câu hỏi, rồi thật sự lắng nghe.",
+   quiz: [
+     { q: "Khách nói “Lãi bên em cao quá”. Phần nào đang bị bỏ sót?", o: ["Cao so với cái gì", "Tên ngân hàng", "Số tài khoản"], a: 0, w: "“Cao” là một phép so sánh nhưng thiếu vế so sánh. Hỏi “so với…” để hiểu khách đang đặt mình cạnh điều gì." },
+     { q: "Câu nào là khái quát hóa?", o: ["Hôm qua tôi bận", "Ai làm bảo hiểm cũng nói dối", "Tôi cần thêm thời gian"], a: 1, w: "“Ai… cũng” biến một vài trải nghiệm thành quy luật. Hỏi về một trường hợp cụ thể để quay về sự kiện." }
+   ],
+   mang: ["Hôm nay ghi lại 3 câu “quá chung” bạn nghe được (của khách, đồng nghiệp, hoặc của chính mình).", "Lần tới khi ai đó nói “không được đâu”, hỏi lại: “Điều gì khiến mình thấy không được?”"] },
+
+ { id: "doikhung", ic: "🖼️", n: "Đổi khung",
+   y: "Ý nghĩa của một sự việc phụ thuộc vào khung ta đặt nó vào. Đổi khung không chối bỏ sự thật, chỉ mở thêm một cách nhìn có ích hơn.",
+   c: ["Ghi nhận cảm xúc của người kia (hoặc của mình) trước", "Đổi ngữ cảnh: điều này có ích ở hoàn cảnh nào?", "Đổi nội dung: việc này còn mang nghĩa gì khác?", "Nói khung mới ngắn, không giảng giải"],
+   vd: { say: "Chị đóng phí mấy năm rồi mà chưa dùng tới, phí tiền quá.", bad: "Chị nói vậy không đúng đâu.", good: "Dạ, mấy năm qua cả nhà mình khỏe mạnh, đó là điều chị mong nhất khi tham gia mà. Hợp đồng vẫn đang giữ quyền lợi cho chị tới lúc cần." },
+   bay: "Đổi khung quá nhanh, chưa ghi nhận cảm xúc, nghe như cãi hoặc lấp liếm.",
+   quiz: [
+     { q: "Bước nào nên làm TRƯỚC khi đưa khung mới?", o: ["Giải thích điều khoản", "Ghi nhận cảm xúc của người kia", "Đưa số liệu"], a: 1, w: "Người ta chỉ mở lòng với góc nhìn mới khi thấy cảm xúc của mình được ghi nhận." },
+     { q: "“Mình hồi hộp vì mình coi trọng buổi này.” Đây là đổi khung kiểu gì?", o: ["Đổi nội dung (nghĩa)", "Đổi chủ đề", "Phủ nhận"], a: 0, w: "Cùng một cảm giác hồi hộp, nhưng được hiểu theo nghĩa khác: dấu hiệu của sự quan tâm." }
+   ],
+   mang: ["Chọn 1 chuyện làm bạn khó chịu hôm nay, viết thêm 2 cách hiểu khác về nó.", "Khi nghe một lời từ chối, thầm hỏi: “Lời này còn cho mình biết điều gì?”"] },
+
+ { id: "thiencam", ic: "🤝", n: "Tạo thiện cảm",
+   y: "Người ta dễ lắng nghe người giống mình. Đi theo nhịp, từ ngữ, năng lượng của họ trước (theo); khi đã có kết nối mới nhẹ nhàng dẫn sang hướng mới (dẫn).",
+   c: ["Theo nhịp nói: nhanh hay chậm, to hay nhỏ", "Dùng lại đúng từ khóa họ vừa dùng", "Nói 2–3 điều đúng với họ, rồi mới đề xuất", "Quan sát: họ có thả lỏng hơn không?"],
+   vd: { say: "Tôi bận lắm, nói nhanh đi.", bad: "Dạ anh cho em 15 phút để giới thiệu đầy đủ ạ.", good: "Dạ, em nói gọn trong 2 phút: một điểm chính, rồi anh quyết có nghe tiếp hay không." },
+   bay: "Bắt chước cử chỉ lộ liễu khiến người kia thấy bị diễn. Theo nhịp là tôn trọng, không phải sao chép.",
+   quiz: [
+     { q: "Khách nói chậm, từ tốn. Bạn nên…", o: ["Nói nhanh cho đỡ mất thời gian", "Chậm lại theo nhịp của khách", "Đưa tài liệu cho khách tự đọc"], a: 1, w: "Theo nhịp của khách giúp họ thấy an toàn. Khi đã kết nối, bạn mới dẫn dắt được." },
+     { q: "“Theo – rồi – dẫn” nghĩa là gì?", o: ["Đồng bộ trước, đề xuất sau", "Đề xuất trước, giải thích sau", "Hỏi thật nhiều"], a: 0, w: "Kết nối là nền. Dẫn khi chưa có kết nối sẽ bị đẩy lại." }
+   ],
+   mang: ["Trong cuộc gọi tiếp theo, lặp lại đúng 1 từ khóa người kia vừa dùng.", "Quan sát nhịp nói của một người hôm nay và thử nói theo nhịp đó 1 phút."] },
+
+ { id: "kenh", ic: "👂", n: "Lắng nghe kênh giác quan",
+   y: "Mỗi người hay nghĩ bằng một kênh: Hình (thấy, rõ, bức tranh), Âm (nghe, nói, nghe có vẻ), Cảm (yên tâm, nặng lòng, chắc chắn). Đáp lại bằng kênh của họ, họ thấy được hiểu.",
+   c: ["Nghe 1–2 phút, để ý động từ họ dùng", "Đoán kênh: Hình – Âm – Cảm", "Trả lời bằng từ cùng kênh", "Nếu chưa rõ, dùng cả ba"],
+   vd: { say: "Tôi chưa thấy rõ bức tranh quyền lợi.", bad: "Để em nói thêm cho anh nghe nha.", good: "Dạ, em vẽ một bảng để anh nhìn tổng thể quyền lợi theo từng năm nha." },
+   bay: "Đừng dán nhãn người ta “là người hình ảnh”. Kênh thay đổi theo lúc, chỉ nghe ngay lúc này.",
+   quiz: [
+     { q: "Khách nói: “Nghe cũng hợp lý đấy.” Kênh nào?", o: ["Hình", "Âm", "Cảm"], a: 1, w: "“Nghe” là kênh Âm. Đáp lại: “Em nói rõ thêm điểm nào anh muốn nghe kỹ hơn ạ?”" },
+     { q: "Khách nói: “Tôi thấy chưa yên tâm, cứ nặng nặng.” Kênh nào?", o: ["Hình", "Âm", "Cảm"], a: 2, w: "“Yên tâm, nặng” là kênh Cảm. Đáp: “Điều gì đang làm anh thấy nặng nhất?”" }
+   ],
+   mang: ["Hôm nay ghi lại 3 câu khách hoặc đồng nghiệp nói, đoán kênh Hình – Âm – Cảm.", "Trong 1 cuộc trò chuyện, đáp lại đúng kênh người kia đang dùng."] },
+
+ { id: "muctieu", ic: "🎯", n: "Mục tiêu đạt chuẩn",
+   y: "Mục tiêu đạt chuẩn: nói theo hướng muốn có (không phải muốn tránh), cụ thể, biết rõ khi đạt mình thấy – nghe – cảm gì, nằm trong tầm mình làm được, và đáng giá với mình.",
+   c: ["Mình muốn gì? (nói khẳng định)", "Khi đạt, mình thấy – nghe – cảm gì?", "Phần nào mình tự làm được?", "Đạt được thì ảnh hưởng ai, có đáng không?"],
+   vd: { say: "Tôi không muốn bị chê nữa.", bad: "Mục tiêu: không bị chê.", good: "Đến 31/12, mỗi thứ Sáu tôi gửi 5 dòng báo cáo tuần: kết quả, khó khăn, đề xuất." },
+   bay: "Mục tiêu phụ thuộc người khác (“sếp phải khen tôi”) làm mình mất quyền chủ động.",
+   quiz: [
+     { q: "Mục tiêu nào đạt chuẩn hơn?", o: ["Bớt áp lực", "Ngủ trước 23:00 ít nhất 5 đêm mỗi tuần", "Không bị stress nữa"], a: 1, w: "Cụ thể, đo được, mình tự làm được." },
+     { q: "“Muốn sếp công nhận mình” thiếu điều gì?", o: ["Nằm trong tầm mình làm", "Có cảm xúc", "Có thời hạn"], a: 0, w: "Công nhận là việc của người khác. Mục tiêu tốt hơn: điều mình làm để đóng góp hiện rõ." }
+   ],
+   mang: ["Viết lại 1 mục tiêu đang mơ hồ của bạn theo 4 câu hỏi trong bài.", "Chọn 1 việc nhỏ nhất bạn làm được ngay hôm nay cho mục tiêu đó."] },
+
+ { id: "vitri", ic: "👁️", n: "Đứng ở 3 vị trí",
+   y: "Nhìn một chuyện từ 3 chỗ đứng: Vị trí 1 là mình (mình muốn gì, cảm gì). Vị trí 2 là bước vào giày người kia, xưng “tôi” như họ. Vị trí 3 là người quan sát trung lập: hai người đang mắc ở đâu.",
+   c: ["Viết 1 câu từ vị trí của mình", "Viết 1 câu như thể mình là người kia, xưng “tôi”", "Viết 1 câu từ người quan sát: “Tôi thấy hai người…”", "Rút ra 1 câu nói mới mang theo cả 3 góc"],
+   vd: { say: "Sếp: “Em lo làm số mà không chịu phát triển mình.”", bad: "Em đạt KPI rồi mà, anh còn muốn gì nữa.", good: "Từ vị trí người quan sát: hai người cùng muốn đội mạnh lên, nhưng chưa nói rõ “phát triển” cụ thể là việc gì." },
+   bay: "Vị trí 2 không phải để bào chữa cho người kia, chỉ để hiểu. Hiểu không có nghĩa là đồng ý.",
+   quiz: [
+     { q: "Vị trí 2 là gì?", o: ["Đứng ngoài nhìn vào", "Bước vào giày người kia", "Quay về cảm xúc của mình"], a: 1, w: "Ở vị trí 2, bạn nói như người kia, xưng “tôi”, để cảm được điều họ đang lo." },
+     { q: "Khi đang rất tức, vị trí nào giúp hạ nhiệt nhanh nhất?", o: ["Vị trí 1", "Vị trí 3 (người quan sát)", "Không cần vị trí nào"], a: 1, w: "Người quan sát không bị cuốn vào cảm xúc, thấy được cả hai bên." }
+   ],
+   mang: ["Chọn 1 người bạn đang khó chịu, viết 3 câu từ 3 vị trí.", "Trước cuộc họp khó, dành 1 phút ở vị trí người quan sát."] },
+
+ { id: "neo", ic: "⚓", n: "Neo trạng thái",
+   y: "Neo là một cử chỉ nhỏ gắn với một trạng thái tốt. Lặp lại đủ, chỉ cần làm cử chỉ là trạng thái quay về. Dùng trước giờ đứng lớp, gặp khách khó, hay cuộc gọi căng thẳng.",
+   c: ["Nhớ lại thật rõ một lúc mình bình an, tự tin", "Khi cảm giác lên cao nhất, làm cử chỉ (VD chạm nhẹ ngón cái và ngón giữa)", "Thả ra, nghĩ chuyện khác, lặp lại 5 lần", "Thử: chỉ làm cử chỉ, xem cảm giác có quay về không"],
+   vd: { say: "Còn 5 phút nữa lên đứng lớp, tay lạnh.", bad: "Cố gắng bình tĩnh, đừng run!", good: "Hít 3 nhịp, chạm ngón cái và ngón giữa, gọi lại cảm giác buổi lớp mình được cảm ơn nhiều nhất." },
+   bay: "Neo cần được “nạp” khi bình thường, không đợi lúc đang hoảng mới làm lần đầu.",
+   quiz: [
+     { q: "Khi nào nên tạo neo?", o: ["Ngay lúc đang hoảng", "Lúc bình thường, nhớ lại trạng thái tốt", "Sau khi xong việc"], a: 1, w: "Nạp neo lúc bình thường, dùng neo lúc cần." },
+     { q: "Neo mạnh lên nhờ điều gì?", o: ["Lặp lại nhiều lần", "Làm thật mạnh tay", "Nói to"], a: 0, w: "Lặp lại đều đặn giúp cử chỉ và cảm giác gắn chặt với nhau." }
+   ],
+   mang: ["Nạp neo 5 lần trước khi ngủ tối nay.", "Dùng neo 1 lần trước cuộc gọi khó nhất ngày mai."] },
+
+ { id: "dandat", ic: "🌿", n: "Dẫn dắt có đạo đức",
+   y: "Ngôn ngữ dẫn dắt mềm dùng câu mở, mời người nghe tự hình dung thay vì ép. Ranh giới: chỉ dẫn tới điều có lợi thật cho họ, không giấu rủi ro, không tạo áp lực giả, luôn để họ quyền nói không.",
+   c: ["Bắt đầu bằng điều đúng họ đang trải qua", "Dùng “và” nối sang hình dung mới", "Mời bằng “có thể”, “khi bạn…”, “tôi tự hỏi…”", "Luôn để ngỏ quyền từ chối"],
+   vd: { say: "(Mở đầu lớp cuối ngày, học viên mệt)", bad: "Mọi người tập trung vào! Bài này rất quan trọng!", good: "Có thể mọi người đang hơi mệt sau một ngày dài, và chính lúc này mình chỉ chọn một điều đáng nhớ nhất để mang về." },
+   bay: "Khan hiếm giả (“chỉ còn hôm nay”), hứa lợi nhuận, dồn ép khi người ta đã nói không: đó là thao túng, không phải dẫn dắt.",
+   quiz: [
+     { q: "Câu nào vượt ranh giới đạo đức?", o: ["Chị có thể hình dung con được học tiếp dù có chuyện gì xảy ra", "Chỉ hôm nay thôi, mai là hết suất", "Khi chị sẵn sàng, mình xem lại nhé"], a: 1, w: "Khan hiếm giả tạo áp lực để khách không kịp suy nghĩ, ngành tài chính không được làm vậy." },
+     { q: "Chữ nối nào giúp dẫn mềm hơn?", o: ["nhưng", "và", "tuy nhiên"], a: 1, w: "“Và” giữ lại điều phía trước, còn “nhưng” xóa nó đi." }
+   ],
+   mang: ["Viết lại 1 câu mở đầu thuyết trình của bạn theo công thức “điều đúng + và + lời mời”.", "Khi khách nói không, thử kết thúc bằng một câu để ngỏ, không thuyết phục thêm."] }
+];
+
+/* Tình huống luyện: t = kỹ thuật, f = lĩnh vực, e = cảm xúc liên quan, w = ai nói, s = câu họ nói, k = nhiệm vụ, m = cách đáp mẫu, y = vì sao */
+const SCEN = [
+ { id: "c1", t: "cauhoi", f: "baohiem", e: ["tuchoi"], w: "Khách hàng", s: "Bảo hiểm toàn lừa đảo, ai mua cũng hối hận.", k: "Viết 1 câu hỏi giúp khách nói ra trải nghiệm cụ thể.",
+   m: ["Anh nghe chuyện của ai, hay chính anh đã gặp trường hợp nào khiến anh thấy vậy ạ?", "Khi anh nói “hối hận”, người đó hối hận vì điều gì cụ thể ạ?"], y: "“Toàn”, “ai cũng” là khái quát hóa. Hỏi về một trường hợp cụ thể giúp câu chuyện trở về sự kiện, nơi bạn có thể giải thích đúng." },
+ { id: "c2", t: "cauhoi", f: "nganhang", e: ["tuchoi"], w: "Khách hàng vay", s: "Lãi suất bên em cao quá.", k: "Viết 1 câu hỏi làm rõ phần so sánh bị bỏ sót.",
+   m: ["Dạ, chị đang so với mức bao nhiêu, ở đâu ạ?", "Ngoài lãi suất, chị còn cân nhắc điều gì khi chọn khoản vay ạ?"], y: "“Cao” cần một vế so sánh. Biết khách đang so với gì, bạn mới trả lời đúng chỗ họ lo." },
+ { id: "c3", t: "cauhoi", f: "dautu", e: ["tuchoi"], w: "Khách hàng", s: "Chứng khoán là đánh bạc, tôi không chơi.", k: "Viết 1 câu hỏi mở chỗ “gán nghĩa”.",
+   m: ["Điều gì khiến anh thấy chứng khoán giống đánh bạc ạ?", "Theo anh, một kênh đầu tư cần có đặc điểm gì để không còn giống đánh bạc?"], y: "“A là B” là gán nghĩa. Hỏi điều gì làm nên phép gán đó giúp bạn thấy nỗi lo thật (mất trắng, thiếu thông tin…)." },
+ { id: "c4", t: "cauhoi", f: "doinhom", e: ["muonhieu"], w: "TVV mới", s: "Em không làm được đâu chị, em không có quan hệ.", k: "Viết 1 câu hỏi giúp TVV nhìn rõ điều đang cản mình.",
+   m: ["Không làm được việc gì cụ thể nhất, em thử nói rõ hơn?", "Em đang tính “quan hệ” là những ai? Thử kể 3 người em quen nhất xem."], y: "“Không làm được” và “không có quan hệ” đều quá chung. Câu hỏi đưa TVV từ niềm tin về những bước cụ thể." },
+ { id: "c5", t: "cauhoi", f: "captren", e: ["ghinhan", "tuc"], w: "Cấp trên", s: "Em không cầu tiến.", k: "Viết 1 câu hỏi (bình tĩnh) để biến lời nhận xét thành việc cụ thể.",
+   m: ["Dạ, anh thấy ở việc nào cụ thể khiến anh đánh giá vậy ạ?", "Theo anh, ở vị trí của em, cầu tiến thể hiện qua những việc gì để em làm rõ ạ?"], y: "“Cầu tiến” là một nhãn: biến hành động thành danh từ. Hỏi để trở lại hành động đo được, mình biết phải làm gì, không cần tự ái." },
+ { id: "c6", t: "cauhoi", f: "tindung", e: ["roi"], w: "Khách hàng nợ quá hạn", s: "Tháng này tôi không trả được, kinh tế khó khăn quá.", k: "Viết 1 câu hỏi giúp chia nhỏ “khó khăn”.",
+   m: ["Dạ, khoản nào trong tháng đang làm anh khó xoay nhất ạ?", "Nếu chia nhỏ, anh có thể thu xếp được bao nhiêu và vào ngày nào ạ?"], y: "“Khó khăn” quá chung để tìm giải pháp. Câu hỏi cụ thể mở ra phương án trả từng phần mà vẫn tôn trọng khách." },
+ { id: "c7", t: "cauhoi", f: "baohiem", e: ["tuchoi"], w: "Khách hàng", s: "Để tôi suy nghĩ thêm.", k: "Viết 1 câu hỏi nhẹ nhàng làm rõ khách đang cân nhắc điều gì.",
+   m: ["Dạ, chị đang cân nhắc điểm nào nhất ạ: số tiền, quyền lợi hay thời gian đóng?", "Điều gì cần rõ thêm để chị thấy yên tâm khi quyết định ạ?"], y: "“Suy nghĩ” bỏ sót nội dung: suy nghĩ về điều gì. Hỏi nhẹ, không ép, khách thường nói ra băn khoăn thật." },
+ { id: "c8", t: "cauhoi", f: "nganhang", e: ["muonhieu"], w: "Khách hàng", s: "Thẻ tín dụng nguy hiểm lắm, dùng là nợ nần.", k: "Viết 1 câu hỏi khai thác trải nghiệm phía sau niềm tin này.",
+   m: ["Chị từng gặp tình huống nào khiến chị lo như vậy ạ?", "Theo chị, nợ nần thường xảy ra trong trường hợp nào ạ?"], y: "Niềm tin mạnh thường có một câu chuyện phía sau. Nghe câu chuyện trước, rồi mới nói về cách dùng thẻ an toàn." },
+ { id: "c9", t: "cauhoi", f: "captren", e: ["ghinhan"], w: "Đồng nghiệp", s: "Phòng mình chẳng ai giúp ai.", k: "Viết 1 câu hỏi tìm ngoại lệ cho câu nói “chẳng ai”.",
+   m: ["Lần gần nhất em cần giúp mà không có ai là việc gì vậy?", "Có ai từng giúp em, dù chỉ một lần, không?"], y: "Tìm ngoại lệ làm mềm khái quát hóa, và chỉ ra chỗ có thể bắt đầu thay đổi." },
+ { id: "c10", t: "cauhoi", f: "banthan", e: ["roi", "ghinhan"], w: "Tiếng nói trong đầu mình", s: "Mình luôn làm hỏng mọi thứ.", k: "Viết 1 câu hỏi bạn tự hỏi lại mình.",
+   m: ["Lần gần nhất “hỏng” là việc gì, hỏng ở bước nào?", "Có việc nào gần đây mình làm ổn không?"], y: "“Luôn”, “mọi thứ” là cái tôi đang phóng đại nỗi sợ. Hỏi lại chính mình bằng câu cụ thể là một cách tỉnh thức." },
+
+ { id: "d1", t: "doikhung", f: "baohiem", e: ["tuchoi"], w: "Khách hàng", s: "Không có tiền đâu em.", k: "Viết 1 câu ghi nhận rồi đổi khung, không hứa hẹn.",
+   m: ["Dạ, em hiểu chị đang cân nhắc kỹ từng khoản chi. Chính vì vậy mình chỉ xem một khoản nhỏ vừa sức, đủ giữ an toàn cho những khoản chị đang lo.", "Em hiểu ạ. Lúc tiền chưa dư cũng là lúc một rủi ro nhỏ làm mình chao đảo nhất, mình xem thử ở mức chị thấy thoải mái nha."], y: "Ghi nhận trước để khách thấy được tôn trọng, rồi đặt “không có tiền” vào khung “cần bảo vệ những gì đang có”." },
+ { id: "d2", t: "doikhung", f: "dautu", e: ["tuc", "roi"], w: "Khách hàng", s: "Danh mục giảm 15%, tôi thấy mình ngu quá.", k: "Viết 1 câu đổi khung, KHÔNG hứa giá sẽ hồi.",
+   m: ["Anh khó chịu vì anh rất quan tâm tới tiền của gia đình. Đợt giảm này cũng cho mình biết rõ mức chịu rủi ro thật của anh, để mình xem lại danh mục cho hợp hơn.", "Quyết định lúc đó dựa trên thông tin lúc đó. Giờ mình có thêm dữ liệu để chọn bước tiếp theo bình tĩnh hơn."], y: "Đổi khung từ “mình ngu” sang “mình có thêm thông tin”. Tuyệt đối không hứa giá hồi, vì đó là vi phạm tuân thủ." },
+ { id: "d3", t: "doikhung", f: "sankhau", e: ["dunglop"], w: "Tiếng nói trong đầu mình", s: "Sắp đứng lớp mà tim đập nhanh quá.", k: "Viết 1 câu tự nói với mình theo khung mới.",
+   m: ["Tim đập nhanh là cơ thể đang chuẩn bị năng lượng cho mình, giống vận động viên trước giờ thi đấu.", "Mình hồi hộp vì mình coi trọng học viên. Sự coi trọng đó sẽ thành sự chăm chút trong từng câu nói."], y: "Cùng một cảm giác, đổi nghĩa từ “sợ” sang “sẵn sàng”." },
+ { id: "d4", t: "doikhung", f: "captren", e: ["ghinhan", "tuc"], w: "Tiếng nói trong đầu mình", s: "Làm đạt KPI mà vẫn bị chê.", k: "Viết 1 câu tự nói với mình, giữ bình an mà không tự dối.",
+   m: ["KPI đạt là sự thật. Lời chê là một góc nhìn: mình có thể hỏi rõ, không cần định nghĩa mình theo nó.", "Lời chê cho mình biết điều cấp trên đang kỳ vọng mà mình chưa nghe rõ. Đó là thông tin để mình hỏi lại."], y: "Đổi khung không phải tự an ủi cho qua, mà tách sự thật khỏi phán xét để mình chọn hành động." },
+ { id: "d5", t: "doikhung", f: "doinhom", e: ["tuchoi"], w: "TVV", s: "Khách từ chối 10 lần rồi, em nản quá.", k: "Viết 1 câu đổi khung giúp TVV có lại động lực.",
+   m: ["10 lần từ chối là 10 lần em dám gặp khách. Nhiều người còn chưa dám bắt đầu.", "Mỗi lần từ chối cho em biết thêm một lý do của khách. Mình thử xem 10 lý do đó có điểm chung gì không?"], y: "Đổi khung từ thất bại sang dữ liệu và lòng can đảm, rồi dẫn tới việc làm tiếp theo." },
+
+ { id: "t1", t: "thiencam", f: "nganhang", e: ["muonhieu"], w: "Khách hàng lớn tuổi (nói chậm)", s: "Cô không rành mấy cái app này đâu con.", k: "Viết 1 câu đi theo nhịp của khách.",
+   m: ["Dạ, con làm chậm từng bước với cô nha. Cô cứ hỏi lại thoải mái, mình không vội.", "Dạ không sao cô, nhiều cô chú cũng mới làm lần đầu. Con chỉ cô từng nút một nha."], y: "Chậm lại, trấn an, dùng lại từ của khách (“không rành”) để khách thấy an toàn." },
+ { id: "t2", t: "thiencam", f: "baohiem", e: ["tuchoi"], w: "Khách hàng (đang vội)", s: "Tôi bận lắm, nói nhanh đi.", k: "Viết 1 câu theo nhịp nhanh của khách.",
+   m: ["Dạ, em nói gọn trong 2 phút: một điểm chính, rồi anh quyết có nghe tiếp hay không.", "Dạ, một câu thôi: em có cách giúp anh giữ quỹ học cho con dù có chuyện gì. Anh cho em hẹn 10 phút khi rảnh nha?"], y: "Theo nhịp nhanh, tôn trọng thời gian, trao quyền quyết định cho khách." },
+ { id: "t3", t: "thiencam", f: "doinhom", e: ["muonhieu"], w: "Ứng viên", s: "Em sợ làm bảo hiểm bị bạn bè né.", k: "Viết 1 câu ghi nhận 2–3 điều đúng với ứng viên.",
+   m: ["Chị hiểu, hồi mới vào chị cũng lo đúng điều đó. Em quý bạn bè nên em sợ mất họ, đúng không?", "Em quý các mối quan hệ của mình, chuyện đó rất đáng trân trọng. Mình nói về cách làm nghề mà không làm phiền ai nha."], y: "Nói điều đúng với họ (quý bạn bè, sợ mất kết nối) trước khi dẫn sang cách làm nghề tử tế." },
+ { id: "t4", t: "thiencam", f: "captren", e: ["roi"], w: "Cấp trên (đang căng)", s: "Số tháng này sao thấp vậy?", k: "Viết 1 câu đi theo mối lo của cấp trên rồi mới dẫn.",
+   m: ["Dạ, số tháng này thấp hơn kỳ vọng thật, em cũng đang lo. Em đã thấy 2 nguyên nhân và có 1 đề xuất, anh cho em 3 phút ạ.", "Dạ đúng, tháng này hụt. Em xin báo ngắn: hụt ở đâu, vì sao, và tuần tới em làm gì."], y: "Thừa nhận đúng điều sếp thấy (đi theo), rồi dẫn sang giải pháp. Không bào chữa trước." },
+
+ { id: "k1", t: "kenh", f: "dautu", e: ["muonhieu"], w: "Khách hàng", s: "Nghe cũng hay đấy, nhưng tôi chưa nghe ai nói kênh này ổn.", k: "Đoán kênh và đáp lại bằng cùng kênh (không cam kết lợi nhuận).",
+   m: ["Dạ, em nói anh nghe cách quỹ này vận hành và những rủi ro chính, rồi anh hỏi thẳng những điểm anh còn băn khoăn nha.", "Anh muốn nghe thêm ý kiến bên ngoài cũng hợp lý. Em gửi anh tài liệu công bố chính thức để anh nghe thêm từ chuyên gia anh tin."], y: "“Nghe”, “nói” là kênh Âm. Đáp bằng “nói”, “nghe”, “hỏi”." },
+ { id: "k2", t: "kenh", f: "baohiem", e: ["muonhieu"], w: "Khách hàng", s: "Tôi thấy chưa yên tâm, cứ nặng nặng trong lòng.", k: "Đáp lại bằng kênh Cảm.",
+   m: ["Dạ, điều gì đang làm anh thấy nặng nhất? Mình gỡ từng điểm cho nhẹ bớt nha.", "Em hiểu cảm giác đó. Mình đi chậm, tới khi anh thấy chắc chắn thì mới quyết."], y: "“Yên tâm”, “nặng” là kênh Cảm. Đáp bằng “nhẹ”, “chắc”, “thoải mái”." },
+ { id: "k3", t: "kenh", f: "nganhang", e: ["muonhieu"], w: "Khách hàng vay", s: "Cho tôi hình dung khoản vay này sau 5 năm trông thế nào.", k: "Đáp lại bằng kênh Hình.",
+   m: ["Dạ, em vẽ bảng dòng tiền 5 năm để chị nhìn rõ từng mốc trả nhé.", "Dạ, em đưa chị xem biểu đồ: phần gốc, phần lãi từng năm, chị nhìn là thấy ngay."], y: "“Hình dung”, “trông” là kênh Hình. Đáp bằng “nhìn”, “thấy”, “bảng”, “biểu đồ”." },
+
+ { id: "m1", t: "muctieu", f: "banthan", e: ["roi"], w: "Mình", s: "Năm sau mình muốn bớt áp lực.", k: "Viết lại thành mục tiêu đạt chuẩn.",
+   m: ["Từ tháng 1, mỗi tối tắt điện thoại công việc lúc 21:00 và ngủ trước 23:00 ít nhất 5 đêm/tuần.", "Mỗi sáng dành 10 phút lặng và viết 3 việc quan trọng nhất trong ngày, làm đủ 25 ngày/tháng."], y: "“Bớt áp lực” là muốn tránh và mơ hồ. Mục tiêu tốt nói điều mình sẽ làm, đo được." },
+ { id: "m2", t: "muctieu", f: "doinhom", e: ["roi"], w: "TVV", s: "Em muốn kiếm nhiều tiền.", k: "Giúp TVV viết lại thành mục tiêu đạt chuẩn.",
+   m: ["Từ quý 2, em có thu nhập 15 triệu/tháng: tức là khoảng 4 hợp đồng mỗi tháng, mỗi tuần gặp 8 khách.", "Đến 30/6, em có 12 khách hàng đang hiệu lực và mỗi tuần dành 3 buổi tối gặp khách."], y: "Chuyển “nhiều tiền” thành con số, thời hạn, và hoạt động tuần mà TVV tự làm được." },
+ { id: "m3", t: "muctieu", f: "doinhom", e: ["roi"], w: "Mình (trưởng nhóm)", s: "Năm 2027 tuyển được nhiều người.", k: "Viết lại thành mục tiêu đạt chuẩn.",
+   m: ["Đến 30/6/2027 có 10 TVV mới hoạt động; mỗi tháng tổ chức 2 buổi giới thiệu nghề, mỗi buổi 8–10 ứng viên.", "Mỗi tuần mình có 3 cuộc cà phê với ứng viên tiềm năng, đến cuối quý 1 có 20 người đã tìm hiểu nghề."], y: "Có số, có hạn, có hoạt động đầu vào mình làm được, không chỉ có kết quả cuối." },
+
+ { id: "v1", t: "vitri", f: "captren", e: ["tuc", "ghinhan"], w: "Cấp trên", s: "Em lo làm số mà không chịu phát triển bản thân.", k: "Viết 1–2 câu từ VỊ TRÍ 2: bạn là cấp trên, xưng “tôi”.",
+   m: ["Tôi đang bị giao chỉ tiêu phát triển đội ngũ. Tôi cần người đứng lớp, mà tôi chưa thấy em chủ động nhận việc đó.", "Tôi lo em giỏi làm số nhưng đội không lớn lên được; tôi muốn em gánh thêm phần đào tạo."], y: "Bước vào giày cấp trên giúp thấy áp lực họ đang mang. Hiểu không có nghĩa là đồng ý, nhưng mình sẽ nói chuyện trúng hơn." },
+ { id: "v2", t: "vitri", f: "doinhom", e: ["tuc"], w: "Bạn (trưởng nhóm)", s: "Một TVV hay đến họp trễ, bạn đang bực.", k: "Viết 1–2 câu từ VỊ TRÍ 3: người quan sát trung lập.",
+   m: ["Tôi thấy trưởng nhóm đang lo về kỷ luật, còn TVV có thể đang chật vật việc nhà. Hai người chưa nói với nhau về lịch thật của mỗi người.", "Tôi thấy hai người cùng muốn nhóm tốt lên, nhưng đang nói chuyện bằng sự khó chịu thay vì bằng thỏa thuận."], y: "Người quan sát không phán xét, chỉ thấy chỗ hai bên đang mắc." },
+ { id: "v3", t: "vitri", f: "nganhang", e: ["ghinhan"], w: "Đối tác ngân hàng", s: "Banker ít giới thiệu khách cho bạn.", k: "Viết 1–2 câu từ VỊ TRÍ 2: bạn là banker, xưng “tôi”.",
+   m: ["Tôi bị KPI huy động và thẻ đè nặng. Giới thiệu bảo hiểm mà khách phàn nàn thì tôi chịu. Tôi cần thấy việc giới thiệu an toàn và có lợi cho khách của tôi.", "Tôi không ghét bảo hiểm, tôi chỉ không có thời gian và sợ mất khách."], y: "Hiểu nỗi lo của banker giúp bạn đưa ra đề xuất khiến họ dễ nói “có”." },
+
+ { id: "n1", t: "neo", f: "sankhau", e: ["dunglop"], w: "Mình", s: "Bạn muốn tạo neo tự tin trước giờ đứng lớp.", k: "Viết lại khoảnh khắc bạn tự tin nhất: thấy gì, nghe gì, cảm gì?",
+   m: ["Mình thấy cả lớp nhìn lên, có người gật đầu; mình nghe tiếng cười khi kể chuyện khách; ngực mình ấm và vai thả lỏng."], y: "Càng nhiều chi tiết giác quan, neo càng mạnh." },
+ { id: "n2", t: "neo", f: "baohiem", e: ["dunglop", "roi"], w: "Mình", s: "10 phút nữa gặp một khách nổi tiếng khó tính.", k: "Viết 3 bước neo bạn sẽ làm ngay bây giờ.",
+   m: ["1) Hít 3 nhịp chậm. 2) Nhớ lại buổi tư vấn khách cảm ơn mình, chạm ngón cái – ngón giữa khi cảm giác mạnh nhất. 3) Tự nói: “Mình ở đây để giúp, không để thắng.”"], y: "Neo kết hợp hơi thở, ký ức và một câu nhắc tạo trạng thái vững trước cuộc gặp." },
+
+ { id: "a1", t: "dandat", f: "sankhau", e: ["dunglop"], w: "Lớp học (cuối ngày, mệt)", s: "Bạn mở đầu buổi đào tạo sản phẩm cho TVV.", k: "Viết 1 câu mở đầu theo công thức “điều đúng + và + lời mời”.",
+   m: ["Có thể mọi người đang hơi mệt sau một ngày dài, và chính lúc này mình sẽ chọn ra một điều đáng nhớ nhất để mang về.", "Mọi người đã gặp đủ loại khách hôm nay, và trong 30 phút tới, có thể bạn sẽ tìm ra câu trả lời cho đúng vị khách khó nhất của mình."], y: "Bắt đầu bằng điều đúng (mệt), nối bằng “và”, mời nhẹ nhàng. Không ra lệnh." },
+ { id: "a2", t: "dandat", f: "baohiem", e: ["tuchoi"], w: "Khách hàng", s: "Thôi em ạ, chị không tham gia đâu.", k: "Viết 1 câu kết thúc tôn trọng, để ngỏ, không thuyết phục thêm.",
+   m: ["Dạ, em tôn trọng quyết định của chị. Khi nào chị muốn xem lại, em vẫn ở đây, chị cứ nhắn em nha.", "Dạ em cảm ơn chị đã dành thời gian. Mình vẫn giữ liên lạc, có gì cần hỏi về tài chính gia đình chị cứ gọi em."], y: "Dẫn dắt có đạo đức bao gồm việc chấp nhận chữ “không”. Sự tôn trọng hôm nay là niềm tin ngày mai." },
+ { id: "a3", t: "dandat", f: "sankhau", e: ["dunglop"], w: "Khán giả sự kiện", s: "Bạn làm MC phần tri ân cuối năm.", k: "Viết 1 câu dẫn mời khán giả tự hình dung.",
+   m: ["Và khi mỗi người ở đây nhìn lại hành trình một năm qua, có thể bạn sẽ nhận ra mình đã đi xa hơn mình nghĩ.", "Xin mời mỗi chúng ta dành một khoảnh khắc nhớ về một người đã đồng hành cùng mình năm nay."], y: "Câu mở, mời người nghe tự đi vào trải nghiệm của họ." }
+];
+
+/* Thẻ "Ngày n": câu quán chiếu Claude viết mới (dùng cho mọi người; bài ACIM chỉ hiện với Uyên) */
+const CARDS = [
+ { t: "Hôm nay tôi chọn lắng nghe trước khi muốn được hiểu", l: ["Tôi để người kia nói hết câu.", "Tôi không cần thắng trong cuộc trò chuyện này.", "Sự bình an của tôi không phụ thuộc vào việc tôi đúng."] },
+ { t: "Điều tôi thấy là cách tôi đang nhìn", l: ["Một lời nói chỉ là một lời nói.", "Nghĩa của nó là điều tôi gán vào.", "Tôi có quyền gán một nghĩa nhẹ nhàng hơn."] },
+ { t: "Tôi không cần biết hết để bình an", l: ["Tôi không hiểu hết người trước mặt.", "Và điều đó không sao cả.", "Tôi chọn tò mò thay vì phán xét."] },
+ { t: "Cảm xúc của tôi là người đưa tin", l: ["Cơn khó chịu đến để nhắn tôi một điều.", "Tôi cảm ơn nó, và không để nó cầm lái.", "Tôi thở chậm, và chọn câu nói tiếp theo."] },
+ { t: "Người kia cũng đang làm điều tốt nhất họ biết", l: ["Họ có nỗi lo mà tôi không thấy.", "Tôi không phải gánh nỗi lo ấy.", "Nhưng tôi có thể nhìn họ mềm hơn."] },
+ { t: "Tôi buông nhu cầu phải đúng", l: ["Đúng mà mất bình an thì tôi được gì?", "Tôi đặt cái tôi xuống một chút.", "Và thấy mình nhẹ hơn rất nhiều."] },
+ { t: "Hôm nay tôi gặp mỗi người như lần đầu", l: ["Tôi gác lại câu chuyện cũ về họ.", "Tôi nhìn họ ở khoảnh khắc này.", "Có thể họ đã khác, có thể tôi đã khác."] },
+ { t: "Lời từ chối không phải là tôi", l: ["Khách nói không với một đề xuất.", "Không phải với giá trị của tôi.", "Tôi vẫn nguyên vẹn sau mỗi lời từ chối."] },
+ { t: "Tôi chọn sự bình an thay vì cơn giận này", l: ["Cơn giận có lý do của nó.", "Và tôi vẫn có thể chọn khác.", "Một hơi thở, một khoảng lặng, một lựa chọn."] },
+ { t: "Mỗi câu tôi nói là một hạt giống", l: ["Tôi gieo điều tôi muốn thấy lớn lên.", "Lời nói tử tế không làm tôi yếu đi.", "Nó làm cả hai cùng vững hơn."] },
+ { t: "Tôi đủ, ngay cả khi chưa hoàn hảo", l: ["Tôi vẫn đang học, và điều đó đẹp.", "Sai một câu không làm tôi thành người sai.", "Tôi sửa nhẹ nhàng, rồi bước tiếp."] },
+ { t: "Có một góc nhìn mà tôi chưa thử", l: ["Câu chuyện này còn những phiên bản khác.", "Tôi mở cửa cho một phiên bản dịu dàng hơn.", "Tôi không cần chắc chắn ngay."] },
+ { t: "Tôi không phải là suy nghĩ của mình", l: ["Suy nghĩ đến rồi đi như mây.", "Tôi là bầu trời nhìn những đám mây ấy.", "Tôi không phải đuổi theo đám mây nào."] },
+ { t: "Hôm nay tôi phục vụ, không chứng minh", l: ["Tôi không cần ai công nhận để làm điều tốt.", "Tôi có mặt trọn vẹn cho người trước mặt.", "Giá trị của tôi không cần trình diễn."] },
+ { t: "Sự cứng đầu của tôi cũng có thể mềm lại", l: ["Kiên định là món quà khi tôi chọn đúng chỗ.", "Hôm nay tôi thử nghe một ý trái mình.", "Nghe không có nghĩa là thua."] },
+ { t: "Tôi cảm ơn người làm tôi khó chịu", l: ["Họ chỉ cho tôi chỗ tôi còn vướng.", "Tôi không cần thích họ.", "Tôi chỉ cần học điều họ mang tới."] },
+ { t: "Tôi chậm lại để thấy rõ", l: ["Vội vàng làm tôi nhìn bằng thói quen.", "Chậm lại, tôi thấy điều đang thật sự có.", "Một nhịp chậm đủ đổi cả cuộc trò chuyện."] },
+ { t: "Bình an bắt đầu từ bên trong", l: ["Tôi không chờ hoàn cảnh đổi khác mới bình an.", "Tôi mang bình an vào hoàn cảnh này.", "Và hoàn cảnh bắt đầu dịu lại."] },
+ { t: "Tôi nói điều thật bằng giọng hiền", l: ["Thẳng thắn không cần gay gắt.", "Tôi nói rõ điều mình cần.", "Và vẫn giữ sự tôn trọng cho người nghe."] },
+ { t: "Mọi người tôi gặp hôm nay đều là thầy", l: ["Người dễ thương dạy tôi biết ơn.", "Người khó chịu dạy tôi kiên nhẫn.", "Tôi bước qua ngày với lòng học hỏi."] },
+ { t: "Tôi tha thứ cho mình của hôm qua", l: ["Hôm qua tôi đã làm với hiểu biết của hôm qua.", "Hôm nay tôi biết thêm một chút.", "Vậy là đủ để bắt đầu lại."] }
+];
+
+/* Câu hỏi soi lại mình (bước 4) */
+const REFLECT = [
+ "Lúc nãy, mình muốn đúng hay muốn bình an?",
+ "Phần nào trong câu trả lời của mình là cái tôi đang lên tiếng?",
+ "Nếu mình là người kia, mình muốn nghe câu nào hơn?",
+ "Hôm nay có lúc nào mình phản ứng trước khi kịp lắng nghe không?",
+ "Điều gì khiến mình khó chịu nhất hôm nay? Nó đang nhắc mình điều gì?",
+ "Mình đang bám vào câu chuyện nào về một người, mà có thể đã cũ?",
+ "Một điều mình cứng đầu giữ hôm nay: nó bảo vệ mình hay làm mình mệt?",
+ "Mình đã cho ai đó một khoảng lặng để họ nói hết chưa?",
+ "Nếu buông nhu cầu được công nhận một chút, mình sẽ làm gì khác?",
+ "Câu nói nào của mình hôm nay mình muốn nói lại nhẹ hơn?",
+ "Mình biết ơn ai hôm nay, dù họ không biết?",
+ "Nỗi sợ nào đang nấp sau sự khó chịu của mình?",
+ "Mình đang đòi người khác thay đổi điều gì, mà mình có thể đổi cách nhìn?",
+ "Khi mình im lặng lắng nghe, mình đã nhận ra điều gì mới?",
+ "Hôm nay mình tử tế với chính mình ở điểm nào?",
+ "Nếu ngày mai gặp lại tình huống này, mình chọn câu mở đầu nào?",
+ "Điều mình gọi là “cầu tiến” hay “thất bại” là theo định nghĩa của ai?",
+ "Mình có đang nghĩ thay người khác thay vì hỏi họ không?",
+ "Lúc nào hôm nay mình thấy bình an nhất? Mình đã làm gì lúc đó?",
+ "Một điều mình học được từ người làm mình khó chịu là gì?"
+];
+
+/* Nhắc nhẹ khi đối chiếu câu trả lời (không phán xét, có lý do). k = mã lỗi để thống kê "chỗ mình hay vấp" */
+const LINT = [
+ { k: "taisao", r: /(^|[\s,.])(tại sao|vì sao|sao (anh|chị|em|bạn|cô|chú|mày) lại)/i, only: ["cauhoi", "cauhoisach", "thiencam", "vitri", "dandat", "nhandien", "ranhgioi"],
+   n: "Câu hỏi “tại sao / vì sao” dễ khiến người nghe phải tự bào chữa. Thử “Điều gì khiến…” hoặc “Anh/chị đang cân nhắc điều gì…”." },
+ { k: "nhung", r: /(hiểu|đúng|biết|thông cảm|ghi nhận)[^.?!]{0,40}(,|\s)\s*(nhưng|tuy nhiên)\s/i,
+   n: "Chữ “nhưng” ngay sau câu đồng cảm có thể xóa phần đồng cảm phía trước. Thử thay bằng “và”." },
+ { k: "tuanthu", r: /(chắc chắn (lời|lãi|có lãi|tăng|hồi)|cam kết (lợi nhuận|lãi)|không bao giờ (lỗ|mất)|lãi (cao )?nhất thị trường|đảm bảo (lời|có lãi|tăng giá)|chỉ (còn )?hôm nay)/i,
+   n: "Cẩn trọng tuân thủ: không hứa chắc lợi nhuận, không tạo khan hiếm giả. Nói về cách vận hành và rủi ro thay vì lời hứa." },
+ { k: "menhlenh", r: /(phải|nên|bắt buộc|cần phải)/gi, min: 3,
+   n: "Câu có nhiều “phải / nên”, nghe như đang dạy hoặc ra lệnh. Thử mời: “mình có thể…”, “nếu anh/chị thấy hợp…”." },
+ { k: "phongthu", r: /(tôi|em|chị|mình) (đã nói|nói) rồi|(anh|chị|em|bạn) không hiểu|không phải lỗi của (tôi|em|chị|mình)|ai biểu|đâu phải tại/i,
+   n: "Câu này đang bảo vệ mình nhiều hơn là mở ra. Thử nhìn từ vị trí người kia: họ cần nghe gì để thấy được hiểu?" },
+ { k: "cauhoi_thieu", r: null, only: ["cauhoi", "cauhoisach"],
+   n: "Bài này cần một câu hỏi. Thử kết thúc bằng dấu “?” và bắt đầu bằng “Cụ thể…”, “Điều gì…”, “So với…”." },
+ { k: "xinloi", r: /xin lỗi/gi, min: 2, only: ["ranhgioi", "nhandien"],
+   n: "Bạn xin lỗi hơn một lần. Xin lỗi nhiều làm ranh giới mềm đi, như thể mình có lỗi khi giữ quyền của mình. Một câu ghi nhận là đủ." },
+ { k: "dongyngay", r: /^\s*(dạ|vâng|ok|oke|được)[^.?!]{0,20}(em|mình|tôi)\s*(sẽ\s*)?(làm|nhận|ở lại)/i, only: ["ranhgioi", "nhandien"],
+   test: s => !/(cần|lùi|nhưng|để kịp|nếu|trước khi|chưa|phần nào|ưu tiên)/i.test(s),
+   n: "Câu mở đầu đồng ý ngay. Thử dừng 1 nhịp: hỏi lại cho rõ, hoặc xin thời gian trước khi nhận." },
+ { k: "kehoach_mo", r: /(nhiều|bớt|hơn|tốt hơn|cố gắng)/i, only: ["muctieu"], test: s => !/\d/.test(s),
+   n: "Mục tiêu chưa có con số hoặc mốc thời gian. Thử thêm: bao nhiêu, đến ngày nào, mỗi tuần làm gì." }
+];
+const LINT_NAME = { taisao: "Hỏi “tại sao”", nhung: "Dùng “nhưng” sau đồng cảm", tuanthu: "Hứa hẹn / áp lực (tuân thủ)", menhlenh: "Nhiều “phải / nên”", phongthu: "Câu phòng thủ", cauhoi_thieu: "Quên đặt câu hỏi", kehoach_mo: "Mục tiêu mơ hồ", xinloi: "Xin lỗi thừa khi giữ ranh giới", dongyngay: "Đồng ý ngay, chưa kịp dừng" };
+
+/* Nhận diện tình huống người dùng tự gõ: khớp CÓ DẤU (người dùng gõ không dấu thì app tự bỏ dấu cả hai bên) */
+const FEEL_KW = {
+  tuchoi: ["từ chối", "không mua", "không tham gia", "không có tiền", "để suy nghĩ", "suy nghĩ thêm", "né", "không nghe máy", "hủy hợp đồng", "không đồng ý", "lơ", "hẹn rồi", "chưa muốn", "không cần", "nói không", "không quan tâm", "cúp máy", "không trả lời", "seen", "không vay", "không làm", "không mở", "cao quá", "đắt", "để sau", "hỏi vợ", "hỏi chồng", "chê đắt"],
+  tuc: ["tức", "bực", "giận", "khó chịu", "cáu", "ức chế", "bất công", "nói xấu", "mắng", "la mắng", "quát", "vô lý", "coi thường", "xúc phạm", "chèn ép", "đối xử", "khó ưa"],
+  dunglop: ["đứng lớp", "mc", "thuyết trình", "trình bày", "sự kiện", "hội nghị", "nói trước", "run", "hồi hộp", "sân khấu", "đào tạo", "giảng", "phát biểu", "họp nhóm", "livestream", "quay video"],
+  ghinhan: ["ghi nhận", "công nhận", "không ai thấy", "cầu tiến", "đánh giá", "chưa đủ", "không được khen", "so sánh", "bị chê", "chê", "nhận xét", "coi nhẹ", "không được cho đi học", "không công bằng", "không thấy công"],
+  roi: ["rối", "nhiều việc", "quá tải", "áp lực", "deadline", "không biết bắt đầu", "mệt", "stress", "chỉ tiêu", "kpi", "doanh số", "ngộp", "căng thẳng", "lo lắng", "sợ", "nản"],
+  muonhieu: ["hiểu", "không hiểu", "ít nói", "im lặng", "khó đoán", "muốn biết", "kết nối", "làm quen", "khách mới", "khách lạ", "nghĩ gì", "cần gì", "tâm lý"]
+};
+const FIELD_KW = {
+  nganhang: ["ngân hàng", "banker", "khoản vay", "vay", "thẻ tín dụng", "tiết kiệm", "lãi suất", "pgd", "chi nhánh", "giao dịch viên"],
+  baohiem: ["bảo hiểm", "hợp đồng", "đóng phí", "phí", "quyền lợi", "bồi thường", "chi trả", "tư vấn", "khách"],
+  dautu: ["đầu tư", "chứng khoán", "quỹ đầu tư", "chứng chỉ quỹ", "cổ phiếu", "trái phiếu", "thua lỗ", "bị lỗ", "danh mục", "crypto"],
+  tindung: ["khoản nợ", "tiền nợ", "nợ xấu", "quá hạn", "trả góp", "thu hồi", "đòi nợ", "trả chậm", "nhắc nợ"],
+  doinhom: ["tvv", "nhóm", "tuyển", "ứng viên", "đội ngũ", "đại lý", "agency"],
+  captren: ["sếp", "trưởng phòng", "giám đốc", "cấp trên", "đồng nghiệp", "quản lý", "lãnh đạo"],
+  sankhau: ["đứng lớp", "mc", "sân khấu", "sự kiện", "thuyết trình", "hội nghị", "học viên"],
+  banthan: ["bản thân", "chính mình", "tự ti", "tự trách", "dở quá", "thất bại", "không đủ giỏi"]
+};
+/* Nhiệm vụ khi luyện bằng tình huống của chính mình, theo từng kỹ thuật */
+const TASKOWN = {
+  cauhoi: "Viết 1 câu hỏi giúp làm rõ điều người kia (hoặc chính mình) đang nói quá chung.",
+  doikhung: "Viết 1 câu ghi nhận cảm xúc, rồi nhìn chuyện này theo một khung khác có ích hơn.",
+  thiencam: "Viết 1 câu đi theo nhịp và mối lo của người kia trước, rồi mới đề xuất.",
+  kenh: "Đoán người kia đang dùng kênh nào (Hình – Âm – Cảm) và viết câu đáp cùng kênh.",
+  muctieu: "Viết lại điều bạn thật sự muốn trong chuyện này thành một mục tiêu đạt chuẩn.",
+  vitri: "Viết 1 câu từ vị trí người kia (xưng “tôi”), và 1 câu từ người quan sát trung lập.",
+  neo: "Viết 3 bước neo bạn sẽ làm ngay trước khi bước vào chuyện này.",
+  dandat: "Viết 1 câu dẫn dắt mềm: điều đúng + “và” + lời mời, luôn để ngỏ quyền từ chối."
+};
+
+/* 4 tiêu chí tự đối chiếu */
+const CHECKS = ["Đúng kỹ thuật của bài", "Nghe tự nhiên, như mình thật sự nói", "Tôn trọng người kia, không phán xét", "Đúng mực, không hứa hẹn hay ép buộc"];
+
+/* =====================================================================
+   NÂNG CAO (Uyên duyệt 28/11/2026): 4 tầng – Nền tảng · Đặt câu hỏi · Đổi góc nhìn · Khiên chắn công sở
+   Claude viết mới theo khung: Meta model (Bandler & Grinder), Clean Language (David Grove),
+   Sleight of Mouth và Cấp độ logic (Robert Dilts). Không chép nguyên văn sách.
+   ===================================================================== */
+const TIERS = [
+  { n: "1 · Nền tảng tư duy", t: ["bando", "muctieu", "kenh", "thiencam", "neo"] },
+  { n: "2 · Nghệ thuật đặt câu hỏi", t: ["cauhoi", "cauhoisach"] },
+  { n: "3 · Đổi góc nhìn, đổi niềm tin", t: ["doikhung", "aothuat", "vitri", "capdo"] },
+  { n: "4 · Khiên chắn công sở", t: ["nhandien", "ranhgioi", "dandat"] }
+];
+
+/* Meta model đủ 12 mẫu – gắn vào kỹ thuật "Câu hỏi chính xác" */
+Object.assign(TECHS.find(t => t.id === "cauhoi"), {
+  n: "Câu hỏi chính xác (Meta model)",
+  ds: [
+    { g: "Bỏ sót", n: "Bỏ sót nội dung", vd: "Tôi lo lắm.", h: "Mình lo về điều gì cụ thể?" },
+    { g: "Bỏ sót", n: "So sánh thiếu vế", vd: "Gói này tốt hơn.", h: "Tốt hơn so với gì, ở tiêu chí nào?" },
+    { g: "Bỏ sót", n: "Thiếu người nói rõ", vd: "Người ta bảo quỹ này lỗ.", h: "Cụ thể là ai nói, nói ở đâu?" },
+    { g: "Bỏ sót", n: "Động từ mơ hồ", vd: "Sếp làm khó em.", h: "Sếp đã làm việc gì cụ thể?" },
+    { g: "Bỏ sót", n: "Biến hành động thành danh từ", vd: "Phòng mình thiếu sự gắn kết.", h: "Ai cần làm gì với ai thì mình thấy gắn kết hơn?" },
+    { g: "Khái quát", n: "Từ tuyệt đối", vd: "Không ai ủng hộ tôi.", h: "Không ai? Có ngoại lệ nào không?" },
+    { g: "Khái quát", n: "“Phải / không thể”", vd: "Tôi không thể từ chối sếp.", h: "Điều gì sẽ xảy ra nếu mình từ chối? Điều gì đang ngăn mình?" },
+    { g: "Bóp méo", n: "Đọc ý nghĩ", vd: "Khách chắc nghĩ mình đang ép.", h: "Dựa vào đâu mình biết khách nghĩ vậy?" },
+    { g: "Bóp méo", n: "Gán nguyên nhân", vd: "Anh ấy làm tôi bực.", h: "Anh ấy làm gì, và điều đó dẫn tới cơn bực của mình thế nào?" },
+    { g: "Bóp méo", n: "“A nghĩa là B”", vd: "Không trả lời tin nhắn là không tôn trọng.", h: "Không trả lời có luôn nghĩa là không tôn trọng không?" },
+    { g: "Bóp méo", n: "Câu có cài sẵn giả định", vd: "Khi nào em mới chịu nghiêm túc?", h: "Điều gì khiến anh cho rằng em chưa nghiêm túc?" },
+    { g: "Bóp méo", n: "Phán xét mất chủ thể", vd: "Làm vậy là sai.", h: "Sai theo ai, theo tiêu chí nào?" }
+  ]
+});
+
+TECHS.push(
+ { id: "bando", ic: "🗺️", n: "Bản đồ không phải vùng đất",
+   y: "Mỗi người nhìn thế giới qua một tấm bản đồ riêng: kinh nghiệm, niềm tin, giá trị. Bất đồng thường là hai tấm bản đồ khác nhau, không phải ai đúng ai sai. Muốn đổi tư duy, trước hết nhận ra mình đang cầm tấm bản đồ nào.",
+   c: ["Tách SỰ VIỆC (một chiếc camera ghi lại được gì) khỏi DIỄN GIẢI (mình nghĩ nó nghĩa là gì)", "Hỏi: bản đồ của người kia có gì mà mình chưa thấy?", "Tự hỏi: niềm tin nào trong bản đồ của mình đang làm mình khổ?", "Chọn một diễn giải giúp mình hành động tốt hơn"],
+   vd: { say: "Sếp không trả lời tin nhắn của em cả ngày.", bad: "Chắc sếp đang giận mình rồi.", good: "Sự việc: sếp chưa trả lời. Diễn giải có thể: đang bận, chưa đọc. Chiều mình nhắn lại một dòng ngắn." },
+   bay: "Nhận ra bản đồ của người khác không có nghĩa là bỏ bản đồ của mình. Mình chỉ thôi coi nó là sự thật duy nhất.",
+   quiz: [
+     { q: "Câu nào là SỰ VIỆC, không phải diễn giải?", o: ["Khách không quan tâm", "Khách đã xem tin nhắn lúc 9 giờ và chưa trả lời", "Khách coi thường mình"], a: 1, w: "Sự việc là điều một chiếc camera ghi lại được. “Không quan tâm”, “coi thường” là diễn giải." },
+     { q: "Hai người cãi nhau về cùng một con số doanh thu. Theo NLP, thường là vì…", o: ["Một người nói dối", "Hai người dùng hai tấm bản đồ (tiêu chí) khác nhau", "Con số sai"], a: 1, w: "Hỏi “mình đang đo theo tiêu chí nào?” thường giải được bất đồng nhanh hơn tranh luận ai đúng." }
+   ],
+   mang: ["Hôm nay khi khó chịu, viết 2 cột: Sự việc | Mình đang diễn giải là…", "Hỏi một người: “Theo anh/chị, điều quan trọng nhất trong việc này là gì?” để xem bản đồ của họ."] },
+
+ { id: "cauhoisach", ic: "💧", n: "Câu hỏi sạch (Clean Language)",
+   y: "Câu hỏi sạch giữ nguyên đúng từ của người nói, không gài ý của mình vào. Người kia được tự khám phá điều họ muốn, nên câu trả lời là của họ, không phải do mình dẫn. Rất hợp khi coaching TVV, và giúp mình không vô tình dẫn dắt người khác.",
+   c: ["Lặp lại đúng từ khóa của người kia, không đổi từ", "“Và [X] đó là [X] kiểu gì?”", "“Còn gì nữa về [X] không?”", "“Khi [X], bạn muốn điều gì xảy ra?” · “Điều gì cần có để điều đó xảy ra?”"],
+   vd: { say: "TVV: “Em thấy bế tắc quá chị ạ.”", bad: "Chắc em đang thiếu khách đúng không? Em phải đi gặp nhiều hơn.", good: "Và bế tắc đó là bế tắc kiểu gì em?" },
+   bay: "Đổi từ của người kia (“bế tắc” thành “áp lực”) là đã gài bản đồ của mình vào. Giữ nguyên từ của họ.",
+   ds: [
+     { g: "Câu hỏi sạch", n: "Làm rõ", vd: "Tôi muốn vững vàng.", h: "Và vững vàng đó là vững vàng kiểu gì?" },
+     { g: "Câu hỏi sạch", n: "Mở rộng", vd: "Dạo này rối quá.", h: "Còn gì nữa về chuyện rối đó không?" },
+     { g: "Câu hỏi sạch", n: "Mong muốn", vd: "Em mệt với nhóm này.", h: "Và khi mệt như vậy, em muốn điều gì xảy ra?" },
+     { g: "Câu hỏi sạch", n: "Điều kiện", vd: "Em muốn tự tin hơn.", h: "Điều gì cần có để em tự tin hơn?" },
+     { g: "Câu hỏi sạch", n: "Trước – sau", vd: "Lúc đó em hoảng.", h: "Ngay trước khi hoảng là gì? Rồi sau đó thì sao?" }
+   ],
+   quiz: [
+     { q: "TVV nói: “Em thấy chênh vênh.” Câu nào SẠCH nhất?", o: ["Em đang thiếu động lực à?", "Và chênh vênh đó là chênh vênh kiểu gì?", "Em nên đặt mục tiêu rõ hơn"], a: 1, w: "Giữ đúng từ “chênh vênh”, không đoán, không khuyên." },
+     { q: "Vì sao câu hỏi sạch giúp mình không thao túng người khác?", o: ["Vì nó ngắn", "Vì không gài ý mình vào câu trả lời của họ", "Vì nghe lịch sự"], a: 1, w: "Câu trả lời đến từ bản đồ của chính họ, mình chỉ soi đèn." }
+   ],
+   mang: ["Trong một cuộc trò chuyện hôm nay, hỏi một câu “Và… đó là… kiểu gì?” bằng đúng từ người kia dùng.", "Khi TVV than, hỏi “Em muốn điều gì xảy ra?” trước khi khuyên."] },
+
+ { id: "aothuat", ic: "🎩", n: "Ảo thuật lời nói (Sleight of Mouth)",
+   y: "Niềm tin thường được nói dưới dạng “A là B” hoặc “A khiến B”. Ảo thuật lời nói là các cách đáp nhẹ nhàng giúp niềm tin đó lỏng ra, bằng cách nhìn từ một góc khác, mà không tranh cãi.",
+   c: ["Nghe ra câu niềm tin: “A là B”, “A khiến B”", "Chọn 1 trong 8 góc nhìn (xem chi tiết bên dưới)", "Nói bằng giọng tò mò, không phản bác", "Để người kia tự đi đến kết luận"],
+   vd: { say: "Bảo hiểm là tiền mất.", bad: "Anh nghĩ vậy là sai rồi.", good: "Anh muốn giữ chắc từng đồng cho gia đình, đúng không? Vậy mình cùng xem khoản nào đang thật sự giữ được cho cả nhà." },
+   bay: "Dùng ảo thuật lời nói để “thắng” người khác là thao túng. Dùng để mở thêm góc nhìn, và luôn chấp nhận họ giữ niềm tin của họ.",
+   ds: [
+     { g: "8 góc nhìn", n: "Ý định tốt", vd: "Bảo hiểm là tiền mất.", h: "Anh muốn giữ chắc từng đồng cho gia đình, đúng không?" },
+     { g: "8 góc nhìn", n: "Định nghĩa lại", vd: "Bảo hiểm là tiền mất.", h: "Có lẽ không phải mất, mà là trả để có người gánh rủi ro cùng mình." },
+     { g: "8 góc nhìn", n: "Hệ quả", vd: "Bảo hiểm là tiền mất.", h: "Nếu có chuyện bất ngờ, ai sẽ gánh khoản đó thay cho cả nhà?" },
+     { g: "8 góc nhìn", n: "Chia nhỏ", vd: "Bảo hiểm là tiền mất.", h: "Phần nào trong hợp đồng anh thấy là mất?" },
+     { g: "8 góc nhìn", n: "Gộp lớn", vd: "Bảo hiểm là tiền mất.", h: "Vậy mọi khoản phòng xa, như khóa cửa hay mũ bảo hiểm, cũng là mất sao?" },
+     { g: "8 góc nhìn", n: "Phản ví dụ", vd: "Bảo hiểm là tiền mất.", h: "Anh có biết trường hợp nào bảo hiểm đã giúp được ai đó không?" },
+     { g: "8 góc nhìn", n: "Giá trị cao hơn", vd: "Bảo hiểm là tiền mất.", h: "Với anh, điều gì quan trọng hơn cả tiền phí: sự an tâm cho con chẳng hạn?" },
+     { g: "8 góc nhìn", n: "Bản đồ của họ", vd: "Bảo hiểm là tiền mất.", h: "Điều gì đã khiến anh có niềm tin này? Anh từng trải qua chuyện gì?" }
+   ],
+   quiz: [
+     { q: "“Anh muốn giữ chắc từng đồng cho gia đình, đúng không?” là góc nhìn nào?", o: ["Ý định tốt", "Phản ví dụ", "Chia nhỏ"], a: 0, w: "Tìm ý định tốt đằng sau niềm tin giúp người kia thấy được hiểu, rồi mới mở lòng." },
+     { q: "“Phần nào cụ thể anh thấy là mất?” là góc nhìn nào?", o: ["Gộp lớn", "Chia nhỏ", "Hệ quả"], a: 1, w: "Chia nhỏ niềm tin lớn thành phần cụ thể, thường niềm tin chỉ đúng với một phần." }
+   ],
+   mang: ["Ghi lại 1 niềm tin “A là B” bạn nghe hôm nay, viết 2 cách đáp theo 2 góc nhìn khác nhau.", "Áp dụng “ý định tốt” cho chính một niềm tin làm bạn khổ: niềm tin ấy đang cố bảo vệ mình điều gì?"] },
+
+ { id: "capdo", ic: "🪜", n: "Cấp độ logic (Dilts)",
+   y: "Một vấn đề có thể nằm ở 6 cấp: Môi trường (ở đâu, khi nào) → Hành vi (làm gì) → Năng lực (làm thế nào) → Niềm tin, giá trị (vì sao) → Bản sắc (mình là ai) → Ý nghĩa (vì ai, vì điều gì lớn hơn). Lời phê bình đánh vào cấp bản sắc đau hơn nhiều so với cấp hành vi.",
+   c: ["Nghe lời nhận xét đang ở cấp nào", "Khi bị phê bình ở cấp bản sắc (“em là người…”), kéo về cấp hành vi: “việc nào cụ thể?”", "Khi góp ý người khác, nói ở cấp hành vi, khen ở cấp bản sắc", "Khi cần động lực, đi lên cấp ý nghĩa: mình làm việc này vì ai?"],
+   vd: { say: "“Em là người không cầu tiến.”", bad: "Em không phải người như vậy!", good: "Dạ, anh thấy ở việc nào cụ thể khiến anh nhận xét vậy? Em muốn sửa đúng hành động đó." },
+   bay: "Đừng tự nhận lời phê bình hành vi thành bản sắc: “mình làm sai việc này” khác hẳn “mình là người kém”.",
+   ds: [
+     { g: "6 cấp", n: "Môi trường", vd: "Văn phòng ồn quá.", h: "Ở đâu, khi nào, với ai?" },
+     { g: "6 cấp", n: "Hành vi", vd: "Em nộp báo cáo trễ.", h: "Làm gì, không làm gì?" },
+     { g: "6 cấp", n: "Năng lực", vd: "Em chưa biết làm slide.", h: "Làm thế nào, có kỹ năng gì?" },
+     { g: "6 cấp", n: "Niềm tin – giá trị", vd: "Em nghĩ khách sẽ ghét bị gọi.", h: "Vì sao, điều gì quan trọng?" },
+     { g: "6 cấp", n: "Bản sắc", vd: "Em là đứa vụng về.", h: "Mình là ai?" },
+     { g: "6 cấp", n: "Ý nghĩa", vd: "Em muốn nhiều gia đình được an tâm.", h: "Vì ai, vì điều gì lớn hơn mình?" }
+   ],
+   quiz: [
+     { q: "“Em lúc nào cũng hời hợt” đang ở cấp nào?", o: ["Hành vi", "Bản sắc", "Môi trường"], a: 1, w: "“Em là / em lúc nào cũng…” gán vào con người. Kéo về hành vi: “việc nào cụ thể?”" },
+     { q: "Cách góp ý nào ít làm tổn thương nhất?", o: ["Em vô trách nhiệm", "Hôm qua em gửi báo cáo trễ 2 tiếng", "Em chẳng bao giờ đúng giờ"], a: 1, w: "Nói ở cấp hành vi, có thời gian cụ thể, không gán nhãn." }
+   ],
+   mang: ["Khi tự trách hôm nay, viết lại câu đó ở cấp hành vi.", "Viết 1 câu ở cấp ý nghĩa: “Mình làm nghề này vì…”"] },
+
+ { id: "nhandien", ic: "🛡️", n: "Nhận diện chiêu dẫn dắt",
+   y: "Nhiều câu nói công sở cài sẵn một lối đi cho mình: hai lựa chọn mà cả hai đều là “đồng ý”, một giả định chưa ai thống nhất, một sự gấp gáp không có thật. Gọi được tên chiêu là đã thoát được một nửa. Mục đích là nhận ra câu nói, không phải dán nhãn người nói.",
+   c: ["Dừng 1 nhịp, đừng trả lời ngay", "Hỏi: câu này đang giả định điều gì mình chưa đồng ý?", "Gọi tên chiêu trong đầu (xem 10 chiêu bên dưới)", "Đáp bằng câu hỏi cụ thể hoặc xin thời gian, không cãi"],
+   vd: { say: "“Em nhận lớp thứ Bảy hay Chủ nhật?”", bad: "Dạ… chắc thứ Bảy ạ.", good: "Em chưa nhận lịch này anh ạ. Cho em xem lại kế hoạch tuần và báo anh trước 4 giờ chiều nay." },
+   bay: "Không phải ai dùng những câu này cũng cố ý. Nhiều người nói theo thói quen. Giữ ranh giới mà vẫn giữ thiện ý.",
+   ds: [
+     { g: "10 chiêu hay gặp", n: "Lựa chọn giả", vd: "Em làm thứ Bảy hay Chủ nhật?", h: "Cả hai lựa chọn đều là đồng ý. Đáp: “Em chưa nhận việc này, cho em xem lại lịch.”" },
+     { g: "10 chiêu hay gặp", n: "Câu cài sẵn giả định", vd: "Khi nào em gửi bản làm lại?", h: "Chưa ai thống nhất là phải làm lại. Đáp: “Mình đã thống nhất làm lại chưa anh? Phần nào cần sửa?”" },
+     { g: "10 chiêu hay gặp", n: "Khẩn cấp giả", vd: "Phải chốt ngay, không thì mất suất.", h: "Đáp: “Nếu chốt chiều mai thì cụ thể mất gì? Em cần một giờ để kiểm tra.”" },
+     { g: "10 chiêu hay gặp", n: "Nhãn mơ hồ", vd: "Em thiếu tinh thần trách nhiệm.", h: "Đáp: “Anh thấy ở việc cụ thể nào? Em muốn sửa đúng chỗ.”" },
+     { g: "10 chiêu hay gặp", n: "Ai cũng vậy", vd: "Cả phòng đồng ý rồi, còn mỗi em.", h: "Đáp: “Em tôn trọng ý mọi người, em vẫn cần rõ điểm X trước khi đồng ý.”" },
+     { g: "10 chiêu hay gặp", n: "Khen để giao việc", vd: "Em giỏi nhất mảng này, em gánh giúp chị nhé.", h: "Đáp: “Cảm ơn chị tin em. Để nhận thêm, em cần lùi việc A sang tuần sau, chị thấy được không?”" },
+     { g: "10 chiêu hay gặp", n: "Gây áy náy, mắc nợ", vd: "Chị giúp em bao nhiêu lần rồi, giờ có chút việc…", h: "Đáp: “Em biết ơn chị. Việc này em giúp được phần X, phần Y em chưa sắp xếp được.”" },
+     { g: "10 chiêu hay gặp", n: "“Vì tập thể”", vd: "Vì cái chung, em chịu khó hy sinh chút.", h: "Đáp: “Em muốn góp cho cái chung. Mình thống nhất rõ phạm vi và thời hạn nhé.”" },
+     { g: "10 chiêu hay gặp", n: "Phủ nhận điều đã nói", vd: "Chị có bao giờ nói thế đâu, em tự hiểu sai.", h: "Đáp: “Em có ghi chú buổi họp hôm đó. Để tránh hiểu lầm, em gửi lại tóm tắt qua email nha chị.”" },
+     { g: "10 chiêu hay gặp", n: "Đảo vai, đổ lỗi ngược", vd: "Em nói vậy làm anh tổn thương, em quá đáng.", h: "Đáp: “Em không có ý làm anh buồn. Mình quay lại việc chính: hạn nộp đã dời 3 lần.”" }
+   ],
+   quiz: [
+     { q: "“Em nhận lớp thứ Bảy hay Chủ nhật?” (bạn chưa đồng ý dạy) là chiêu gì?", o: ["Lựa chọn giả", "Khen để giao việc", "Ai cũng vậy"], a: 0, w: "Hai lựa chọn đều dẫn tới “đồng ý”. Quyền nói “chưa” bị giấu đi." },
+     { q: "“Khi nào em gửi bản làm lại?” (chưa ai nói phải làm lại) là chiêu gì?", o: ["Khẩn cấp giả", "Câu cài sẵn giả định", "Nhãn mơ hồ"], a: 1, w: "Câu hỏi đã ngầm coi việc “làm lại” là chuyện đã chốt." },
+     { q: "“Cả nhóm đều đồng ý rồi, chỉ còn mỗi em thôi” là chiêu gì?", o: ["Ai cũng vậy", "Đảo vai", "Gây áy náy"], a: 0, w: "Dùng sức ép số đông thay cho lý lẽ. Hỏi lại lý do, không hỏi số người." },
+     { q: "“Chị có nói thế bao giờ đâu, em tự hiểu sai” (bạn có ghi chú rõ) là chiêu gì?", o: ["Phủ nhận điều đã nói", "Lựa chọn giả", "Khen để giao việc"], a: 0, w: "Khiến mình nghi ngờ trí nhớ của mình. Cách giữ mình: ghi chú, gửi tóm tắt bằng văn bản." },
+     { q: "“Em giỏi nhất mảng này, em gánh giúp chị nhé” là chiêu gì?", o: ["Khen để giao việc", "Khẩn cấp giả", "Vì tập thể"], a: 0, w: "Lời khen làm mình khó từ chối. Nhận lời khen, rồi thương lượng phạm vi việc." }
+   ],
+   mang: ["Hôm nay ghi lại 1 câu khiến bạn thấy “bị đẩy”, gọi tên chiêu đó.", "Tập 1 câu xin thời gian sẵn trong đầu: “Cho em xem lại và báo anh trước … giờ.”"] },
+
+ { id: "ranhgioi", ic: "🧱", n: "Đáp lại giữ ranh giới",
+   y: "Giữ ranh giới không phải là cãi hay từ chối thẳng thừng. Đó là nói rõ điều mình đồng ý, điều mình chưa đồng ý, và điều kiện của mình, bằng giọng bình tĩnh, giữ được quan hệ.",
+   c: ["Ghi nhận người kia một câu (thiện ý, không xin lỗi thừa)", "Hỏi lại cho cụ thể, hoặc xin thời gian", "Nói rõ phần đồng ý và phần chưa đồng ý: “Em làm được A, phần B thì…”", "Chốt lại bằng văn bản khi việc quan trọng"],
+   vd: { say: "“Tối nay em ở lại làm nốt giúp anh nhé.”", bad: "Dạ… vâng ạ (rồi về nhà bực cả tối).", good: "Tối nay em có việc gia đình anh ạ. Sáng mai em vào sớm 1 tiếng làm phần này, 10 giờ anh có bản được không?" },
+   bay: "Xin lỗi quá nhiều hoặc giải thích quá dài làm ranh giới mềm đi. Một lý do ngắn là đủ.",
+   ds: [
+     { g: "Công cụ giữ ranh giới", n: "Xin thời gian", vd: "Chốt luôn nhé?", h: "“Em xem lại và báo anh trước 3 giờ.”" },
+     { g: "Công cụ giữ ranh giới", n: "Đồng ý một phần", vd: "Em làm cả hai việc này nhé.", h: "“Em nhận việc A, việc B em cần lùi sang thứ Hai.”" },
+     { g: "Công cụ giữ ranh giới", n: "Tách sự việc – phán xét", vd: "Em làm ẩu quá.", h: "“Em thấy có lỗi ở mục 3, em sửa ngay. Các mục khác anh có thấy gì cần chỉnh không?”" },
+     { g: "Công cụ giữ ranh giới", n: "Chốt bằng văn bản", vd: "(Sau cuộc họp giao việc mơ hồ)", h: "Email: “Em tóm tắt lại: việc…, hạn…, người phụ trách… Anh xác nhận giúp em.”" },
+     { g: "Công cụ giữ ranh giới", n: "Lặp lại bình tĩnh", vd: "(Bị ép lần 2, lần 3)", h: "Nhắc lại đúng câu cũ, cùng giọng: “Tối nay em không ở lại được ạ.”" }
+   ],
+   quiz: [
+     { q: "Câu nào giữ ranh giới tốt nhất?", o: ["Dạ em xin lỗi, em xin lỗi, chắc em không làm được…", "Em nhận phần A, phần B em cần lùi sang thứ Hai", "Không được, việc đó không phải của em"], a: 1, w: "Rõ phần nhận, rõ phần chưa nhận, có đề xuất, không xin lỗi thừa, không gay gắt." },
+     { q: "Sau cuộc họp giao việc mơ hồ, việc nên làm là…", o: ["Cứ làm rồi tính", "Gửi email tóm tắt việc, hạn, người phụ trách", "Chờ sếp nhắc"], a: 1, w: "Văn bản bảo vệ cả hai bên khỏi hiểu lầm và khỏi bị phủ nhận về sau." }
+   ],
+   mang: ["Hôm nay nói “Em xem lại và báo trước … giờ” thay vì “Dạ được” ngay lập tức, ít nhất 1 lần.", "Sau 1 cuộc họp, gửi 3 dòng tóm tắt việc – hạn – người phụ trách."] }
+);
+/* dẫn dắt có đạo đức: thêm vế "nhận ra khi mình bị dẫn" */
+Object.assign(TECHS.find(t => t.id === "dandat"), { n: "Dẫn dắt có đạo đức", bay: "Khan hiếm giả (“chỉ còn hôm nay”), hứa lợi nhuận, dồn ép khi người ta đã nói không: đó là thao túng. Hiểu cách dẫn dắt để dùng tử tế, và để nhận ra khi chính mình đang bị dẫn." });
+
+FEELS.biep = { n: "Mình thấy bị ép, bị dắt mũi", t: ["nhandien", "ranhgioi", "cauhoi"] };
+FEEL_KW.biep = ["ép", "bị ép", "dắt mũi", "gài", "bắt buộc", "không có lựa chọn", "phải làm", "ngay hôm nay", "chốt ngay", "ai cũng", "vì tập thể", "hy sinh", "áy náy", "mắc nợ", "đâu có nói", "chối", "đổ lỗi", "lật lọng", "nói một đằng", "giao thêm", "ở lại", "ngoài giờ", "làm thay", "nhờ"];
+Object.assign(TASKOWN, {
+  bando: "Viết 2 dòng: SỰ VIỆC (camera ghi được gì) và DIỄN GIẢI (mình đang nghĩ nó nghĩa là gì), rồi một diễn giải khác có ích hơn.",
+  cauhoisach: "Viết 1 câu hỏi sạch: giữ nguyên đúng từ khóa của người kia, không gài ý của mình.",
+  aothuat: "Tìm câu niềm tin “A là B” trong chuyện này, đáp bằng 1 góc nhìn (ý định tốt, chia nhỏ, hệ quả…).",
+  capdo: "Lời nói trong chuyện này đang ở cấp nào? Viết 1 câu đưa nó về cấp hành vi cụ thể.",
+  nhandien: "Gọi tên chiêu đang được dùng, rồi viết 1 câu đáp bình tĩnh giữ ranh giới.",
+  ranhgioi: "Viết câu đáp: ghi nhận 1 câu, nói rõ phần đồng ý – phần chưa đồng ý, kèm đề xuất của mình."
+});
+
+/* Tình huống nâng cao */
+SCEN.push(
+ /* Meta model – nhóm bóp méo & khái quát */
+ { id: "c11", t: "cauhoi", f: "captren", e: ["biep", "roi"], w: "Tiếng nói trong đầu mình", s: "Mình mà không nhận đứng lớp thì sếp sẽ nghĩ mình không hợp tác.", k: "Nhận ra mẫu “đọc ý nghĩ” và tự hỏi lại mình 1 câu.",
+   m: ["Dựa vào đâu mình biết chắc sếp sẽ nghĩ vậy?", "Nếu mình nói rõ điều kiện để nhận lớp, sếp có thể nghĩ khác không?"], y: "Đọc ý nghĩ: mình đoán điều người khác nghĩ rồi tin như thật. Hỏi “dựa vào đâu” để tách đoán khỏi sự việc." },
+ { id: "c12", t: "cauhoi", f: "nganhang", e: ["tuchoi", "muonhieu"], w: "Banker đối tác", s: "Giới thiệu bảo hiểm là khách bỏ ngân hàng luôn.", k: "Hỏi lại mẫu “gán nguyên nhân”.",
+   m: ["Anh đã gặp trường hợp cụ thể nào khách bỏ đi vì được giới thiệu bảo hiểm ạ?", "Lúc đó điều gì trong cách giới thiệu làm khách không vui ạ?"], y: "“A khiến B” thường bỏ qua nhiều yếu tố khác. Hỏi vào trường hợp cụ thể để tìm nguyên nhân thật (thường là cách giới thiệu, không phải bảo hiểm)." },
+ { id: "c13", t: "cauhoi", f: "doinhom", e: ["roi"], w: "TVV", s: "Tháng này em phải đạt 3 hợp đồng, không thì em bỏ nghề.", k: "Hỏi lại từ “phải / không thì”.",
+   m: ["Điều gì sẽ xảy ra nếu tháng này em mới đạt 2?", "Ai đặt ra con số 3 đó, và nó quan trọng với em vì sao?"], y: "Từ tình thái “phải” tạo áp lực tự đặt. Hỏi hệ quả thật giúp TVV thở được và nghĩ rõ." },
+ { id: "c14", t: "cauhoi", f: "captren", e: ["ghinhan", "biep"], w: "Cấp trên", s: "Làm vậy là không chuyên nghiệp.", k: "Hỏi lại mẫu “phán xét mất chủ thể”.",
+   m: ["Dạ, theo anh chuyên nghiệp trong việc này cụ thể là làm thế nào ạ?", "Anh muốn em làm khác ở bước nào để đạt chuẩn anh mong?"], y: "Phán xét không nói rõ tiêu chí. Hỏi tiêu chí để biết chính xác cần sửa gì, thay vì tự ái." },
+
+ /* Câu hỏi sạch */
+ { id: "s1", t: "cauhoisach", f: "doinhom", e: ["muonhieu"], w: "TVV", s: "Em thấy bế tắc quá chị ạ.", k: "Viết 1 câu hỏi sạch, giữ nguyên từ “bế tắc”.",
+   m: ["Và bế tắc đó là bế tắc kiểu gì em?", "Khi bế tắc như vậy, em muốn điều gì xảy ra?"], y: "Không đoán, không khuyên. Để TVV tự mô tả, mình mới thấy đúng chỗ cần giúp." },
+ { id: "s2", t: "cauhoisach", f: "baohiem", e: ["muonhieu"], w: "Khách hàng", s: "Tôi chỉ muốn tương lai con được vững vàng.", k: "Viết 1 câu hỏi sạch làm rõ “vững vàng”.",
+   m: ["Dạ, và vững vàng đó là vững vàng như thế nào ạ?", "Khi con được vững vàng, anh sẽ thấy điều gì ạ?"], y: "Mỗi khách có một định nghĩa “vững vàng”. Hỏi sạch để tư vấn đúng điều khách cần, không phải điều mình định bán." },
+ { id: "s3", t: "cauhoisach", f: "captren", e: ["roi", "muonhieu"], w: "Đồng nghiệp", s: "Dạo này phòng mình cứ rối rối sao ấy.", k: "Viết 1 câu hỏi sạch mở rộng.",
+   m: ["Rối rối đó là rối kiểu gì?", "Còn gì nữa về chuyện rối đó không?"], y: "Giữ đúng từ “rối rối” giúp người kia thấy mình đang nghe thật." },
+ { id: "s4", t: "cauhoisach", f: "banthan", e: ["roi"], w: "Mình", s: "Mình chỉ muốn được bình an.", k: "Tự hỏi mình 1 câu hỏi sạch.",
+   m: ["Và bình an đó là bình an kiểu gì?", "Điều gì cần có để mình bình an?"], y: "Câu hỏi sạch dùng cho chính mình là một cách quán chiếu: để câu trả lời tự hiện ra." },
+
+ /* Ảo thuật lời nói */
+ { id: "o1", t: "aothuat", f: "baohiem", e: ["tuchoi"], w: "Khách hàng", s: "Bảo hiểm là tiền mất.", k: "Đáp bằng góc nhìn “ý định tốt” hoặc “chia nhỏ”.",
+   m: ["Anh muốn giữ chắc từng đồng cho gia đình, đúng không ạ? Mình cùng xem khoản nào thật sự giữ được cho cả nhà.", "Dạ, phần nào trong hợp đồng anh thấy là mất ạ?"], y: "Không cãi niềm tin. Tìm điều tốt mà niềm tin đang bảo vệ, hoặc chia nhỏ để thấy nó chỉ đúng một phần." },
+ { id: "o2", t: "aothuat", f: "dautu", e: ["muonhieu"], w: "Khách hàng", s: "Gửi tiết kiệm mới là an toàn, đầu tư là rủi ro.", k: "Đáp bằng góc nhìn “hệ quả” hoặc “định nghĩa lại”, không chê tiết kiệm.",
+   m: ["Dạ đúng, tiết kiệm giữ được số tiền. Anh có muốn xem thêm sức mua của số tiền đó sau 10 năm không ạ?", "An toàn với anh là không mất đồng nào, hay là đủ tiền cho các mục tiêu lớn ạ?"], y: "Tôn trọng lựa chọn an toàn của khách, chỉ mở thêm một tiêu chí khác. Không hứa lợi nhuận." },
+ { id: "o3", t: "aothuat", f: "doinhom", e: ["tuchoi"], w: "Ứng viên", s: "Làm sale là phải mặt dày.", k: "Đáp bằng góc nhìn “định nghĩa lại”.",
+   m: ["Có lẽ không phải mặt dày, mà là đủ tin vào giá trị mình mang tới để dám nói ra.", "Chị nghĩ đó là sự kiên trì có tâm hơn là mặt dày."], y: "Định nghĩa lại giữ nguyên sự việc nhưng đổi nhãn, nên niềm tin nhẹ đi." },
+ { id: "o4", t: "aothuat", f: "captren", e: ["ghinhan"], w: "Đồng nghiệp", s: "Người im lặng trong họp là người không có ý kiến.", k: "Đáp bằng góc nhìn “phản ví dụ”.",
+   m: ["Có ai mình biết ít nói trong họp nhưng gửi góp ý rất hay sau đó không?", "Có khi họ cần thời gian nghĩ, mình thử hỏi riêng xem."], y: "Một phản ví dụ đủ làm lung lay câu khái quát." },
+ { id: "o5", t: "aothuat", f: "sankhau", e: ["dunglop"], w: "Tiếng nói trong đầu mình", s: "Mình chưa đủ giỏi để đứng lớp.", k: "Đáp lại chính mình bằng góc nhìn “giá trị cao hơn” hoặc “phản ví dụ”.",
+   m: ["Học viên không cần mình hoàn hảo, họ cần mình thật và có ích.", "Đã có lần mình giải thích cho một TVV mới hiểu ra vấn đề, vậy là mình đã dạy được rồi."], y: "Đưa niềm tin về giá trị mình phục vụ, cái tôi sợ sai sẽ nhỏ lại." },
+
+ /* Cấp độ logic */
+ { id: "l1", t: "capdo", f: "captren", e: ["ghinhan", "tuc"], w: "Cấp trên", s: "Em không có tố chất quản lý.", k: "Câu này đang ở cấp nào? Viết 1 câu đáp đưa về cấp hành vi.",
+   m: ["(Cấp bản sắc) Dạ, anh thấy ở những việc cụ thể nào khiến anh đánh giá vậy ạ? Em muốn biết để cải thiện.", "(Cấp bản sắc) Dạ, theo anh, người quản lý tốt ở vị trí này cần làm được những việc gì? Em đối chiếu với mình."], y: "Kéo nhận xét từ “em là…” về “việc nào”: mình biết phải làm gì và không mang nó vào lòng." },
+ { id: "l2", t: "capdo", f: "banthan", e: ["ghinhan", "roi"], w: "Tiếng nói trong đầu mình", s: "Mình là đứa thất bại.", k: "Viết lại câu này ở cấp hành vi.",
+   m: ["Tháng này mình chưa đạt chỉ tiêu, thiếu 2 hợp đồng.", "Tuần này mình gặp ít khách hơn dự định."], y: "Hành vi thì sửa được, bản sắc gán sai thì chỉ làm mình đau." },
+ { id: "l3", t: "capdo", f: "doinhom", e: ["tuc"], w: "Bạn (trưởng nhóm)", s: "TVV đi họp trễ lần thứ ba trong tuần.", k: "Viết 1 câu góp ý ở cấp hành vi, không chạm vào con người.",
+   m: ["Tuần này em đến họp trễ 3 lần, khoảng 15 phút mỗi lần. Mình tìm cách để em đến đúng 8 giờ nhé?", "Chị để ý 3 buổi họp gần đây em đến sau 8 giờ. Có gì đang làm em khó sắp xếp không?"], y: "Nói cụ thể, đo được, mời cùng giải quyết. Không “em vô kỷ luật”." },
+ { id: "l4", t: "capdo", f: "banthan", e: ["roi"], w: "Mình", s: "Sáng nay mình không muốn đi làm chút nào.", k: "Viết 1 câu ở cấp ý nghĩa để tìm lại động lực.",
+   m: ["Mình làm nghề này để nhiều gia đình được an tâm khi có chuyện.", "Mỗi hợp đồng là một lời hứa bảo vệ, và mình là người giữ lời hứa đó."], y: "Khi cấp hành vi mệt mỏi, cấp ý nghĩa cho mình lý do để bước tiếp." },
+
+ /* Bản đồ không phải vùng đất */
+ { id: "b1", t: "bando", f: "captren", e: ["tuc", "ghinhan"], w: "Sự việc", s: "Trưởng phòng đi ngang qua bàn mà không chào bạn.", k: "Viết: Sự việc | Diễn giải của mình | Một diễn giải khác.",
+   m: ["Sự việc: anh ấy đi ngang không chào. Mình đang nghĩ: anh ấy không coi trọng mình. Diễn giải khác: anh ấy đang vội, đang nghĩ việc khác."], y: "Tách sự việc khỏi diễn giải làm cơn tự ái nguội đi trước khi mình phản ứng." },
+ { id: "b2", t: "bando", f: "baohiem", e: ["tuchoi"], w: "Sự việc", s: "Khách đã xem tin nhắn 2 ngày mà không trả lời.", k: "Viết: Sự việc | Diễn giải | Diễn giải khác, rồi 1 việc nên làm.",
+   m: ["Sự việc: khách đã xem, chưa trả lời. Mình nghĩ: khách từ chối. Diễn giải khác: khách bận, chưa sắp xếp được. Việc nên làm: nhắn 1 dòng nhẹ vào cuối tuần."], y: "Bản đồ “bị từ chối” làm mình nản. Bản đồ “khách bận” giúp mình chăm sóc tiếp." },
+ { id: "b3", t: "bando", f: "doinhom", e: ["muonhieu"], w: "Sự việc", s: "Một TVV mới im lặng suốt buổi họp nhóm.", k: "Viết 2 tấm bản đồ khác nhau về sự việc này, rồi 1 câu hỏi để kiểm tra.",
+   m: ["Bản đồ 1: em ấy không quan tâm. Bản đồ 2: em ấy còn ngại, chưa quen. Câu hỏi: “Buổi họp hôm nay có phần nào em thấy khó theo không?”"], y: "Hỏi để kiểm tra bản đồ, thay vì kết luận từ bản đồ của mình." },
+
+ /* Nhận diện chiêu dẫn dắt */
+ { id: "x1", t: "nhandien", f: "captren", e: ["biep"], w: "Cấp trên", s: "Em nhận lớp thứ Bảy hay Chủ nhật?", k: "Gọi tên chiêu và viết 1 câu đáp giữ ranh giới.",
+   m: ["Chiêu: lựa chọn giả. Đáp: “Em chưa nhận lịch này anh ạ. Cho em xem lại kế hoạch tuần, em báo anh trước 4 giờ.”"], y: "Hai lựa chọn đều là “đồng ý”. Trả lại cho mình lựa chọn thứ ba: chưa quyết." },
+ { id: "x2", t: "nhandien", f: "captren", e: ["biep", "ghinhan"], w: "Cấp trên", s: "Khi nào em gửi bản kế hoạch làm lại?", k: "(Chưa ai thống nhất phải làm lại.) Gọi tên chiêu và viết 1 câu đáp.",
+   m: ["Chiêu: câu cài sẵn giả định. Đáp: “Dạ, mình đã thống nhất làm lại chưa anh? Anh thấy phần nào cần sửa để em làm đúng ý.”"], y: "Đưa giả định ra ánh sáng một cách lịch sự." },
+ { id: "x3", t: "nhandien", f: "nganhang", e: ["biep"], w: "Đối tác", s: "Chị chốt ngay hôm nay đi, mai là hết chương trình rồi.", k: "Gọi tên chiêu và viết 1 câu đáp.",
+   m: ["Chiêu: khẩn cấp giả. Đáp: “Nếu em chốt sáng mai thì cụ thể mất quyền lợi gì ạ? Em cần đọc kỹ điều khoản trước.”"], y: "Sự gấp gáp làm mình bỏ qua bước suy nghĩ. Hỏi cái giá thật của việc chờ." },
+ { id: "x4", t: "nhandien", f: "captren", e: ["biep"], w: "Đồng nghiệp", s: "Cả phòng ai cũng đồng ý đi team building tự túc rồi, còn mỗi em thôi đó.", k: "Gọi tên chiêu và viết 1 câu đáp.",
+   m: ["Chiêu: ai cũng vậy. Đáp: “Em tôn trọng ý mọi người. Em cần xem lại chi phí và lịch gia đình, tối nay em báo nhé.”"], y: "Số đông không thay cho lý do của mình." },
+ { id: "x5", t: "nhandien", f: "captren", e: ["biep", "roi"], w: "Cấp trên", s: "Em giỏi nhất mảng này mà, em gánh luôn dự án này giúp chị nhé.", k: "Gọi tên chiêu và viết 1 câu đáp.",
+   m: ["Chiêu: khen để giao việc. Đáp: “Cảm ơn chị tin em. Để nhận thêm, em cần lùi báo cáo tháng sang thứ Tư, chị thấy được không ạ?”"], y: "Nhận lời khen, và vẫn thương lượng phạm vi việc." },
+ { id: "x6", t: "nhandien", f: "captren", e: ["biep", "tuc"], w: "Đồng nghiệp", s: "Chị có nói thế bao giờ đâu, em tự hiểu sai rồi.", k: "(Bạn có ghi chú cuộc họp.) Gọi tên chiêu và viết 1 câu đáp.",
+   m: ["Chiêu: phủ nhận điều đã nói. Đáp: “Em có ghi chú buổi họp hôm đó. Để tránh hiểu lầm, em gửi lại tóm tắt qua email nha chị.”"], y: "Không tranh cãi trí nhớ. Dùng văn bản để giữ sự thật." },
+ { id: "x7", t: "nhandien", f: "doinhom", e: ["biep"], w: "Trưởng nhóm khác", s: "Chị đã giúp em bao nhiêu lần, giờ em cho chị mượn 2 khách hàng thôi mà.", k: "Gọi tên chiêu và viết 1 câu đáp.",
+   m: ["Chiêu: gây áy náy, mắc nợ. Đáp: “Em nhớ và biết ơn chị. Còn khách hàng thì em phải hỏi ý khách và làm đúng quy định, em không chuyển được ạ.”"], y: "Biết ơn là thật, nhưng không trả ơn bằng việc sai nguyên tắc." },
+ { id: "x8", t: "nhandien", f: "captren", e: ["biep", "tuc"], w: "Cấp trên", s: "Em nói vậy là làm anh tổn thương đấy, em quá đáng rồi.", k: "(Bạn chỉ nhắc hạn nộp đã bị dời 3 lần.) Gọi tên chiêu và viết 1 câu đáp.",
+   m: ["Chiêu: đảo vai. Đáp: “Em không có ý làm anh buồn. Em chỉ mong mình chốt được hạn nộp mới, vì đã dời 3 lần rồi ạ.”"], y: "Ghi nhận cảm xúc người kia một câu, rồi quay lại đúng việc chính." },
+
+ /* Đáp lại giữ ranh giới */
+ { id: "r1", t: "ranhgioi", f: "captren", e: ["biep", "roi"], w: "Cấp trên", s: "Tối nay em ở lại làm nốt giúp anh nhé.", k: "Viết câu từ chối có đề xuất thay thế.",
+   m: ["Tối nay em có việc gia đình anh ạ. Sáng mai em vào sớm 1 tiếng làm phần này, 10 giờ anh có bản được không?"], y: "Một lý do ngắn + một đề xuất cụ thể. Không xin lỗi thừa." },
+ { id: "r2", t: "ranhgioi", f: "captren", e: ["biep", "roi"], w: "Cấp trên", s: "Em nhận thêm báo cáo này nhé, gấp lắm.", k: "(Bạn đang quá tải.) Viết câu đồng ý một phần.",
+   m: ["Dạ em nhận. Để kịp, em cần lùi bảng tổng hợp tuần sang thứ Hai. Anh ưu tiên việc nào trước ạ?"], y: "Để cấp trên chọn ưu tiên. Mình không ôm hết, cũng không từ chối thẳng." },
+ { id: "r3", t: "ranhgioi", f: "captren", e: ["biep"], w: "Đồng nghiệp", s: "Em làm giúp chị cái báo cáo tuần này nha, chị bận quá.", k: "Viết câu từ chối nhẹ mà giữ quan hệ.",
+   m: ["Tuần này em cũng kín lịch rồi chị ạ. Em gửi chị mẫu báo cáo em hay dùng để chị làm nhanh hơn nha."], y: "Từ chối việc, không từ chối người. Có một món nhỏ giúp được thì tặng." },
+ { id: "r4", t: "ranhgioi", f: "baohiem", e: ["biep"], w: "Khách hàng", s: "Em ký giúp anh phần này luôn đi, anh tin em mà.", k: "(Việc này sai quy định.) Viết câu từ chối dứt khoát mà ấm áp.",
+   m: ["Em cảm ơn anh đã tin em. Chính vì vậy em không ký thay được ạ, phần này cần chính anh ký để bảo vệ quyền lợi của anh. Em hẹn anh 10 phút mai nhé."], y: "Với việc sai tuân thủ, ranh giới phải chắc. Đặt lý do vào quyền lợi của khách." },
+ { id: "r5", t: "ranhgioi", f: "nganhang", e: ["biep"], w: "Đối tác ngân hàng", s: "Em cứ tư vấn kiểu bắt buộc mua mới giải ngân, cho nhanh.", k: "(Việc này sai quy định.) Viết câu đáp giữ nguyên tắc, giữ quan hệ đối tác.",
+   m: ["Em hiểu anh muốn nhanh. Nhưng gắn bảo hiểm làm điều kiện giải ngân là sai quy định, dễ bị khiếu nại cho cả hai bên. Em đề xuất mình giới thiệu đúng nhu cầu, em hỗ trợ hồ sơ nhanh nhất có thể."], y: "Ranh giới tuân thủ bảo vệ cả mình, đối tác và khách. Kèm một cách hợp tác khác." },
+ { id: "r6", t: "ranhgioi", f: "sankhau", e: ["biep", "dunglop"], w: "Cấp trên", s: "Tuần sau em đứng lớp sản phẩm mới luôn nhé.", k: "(Bạn chưa được đào tạo sản phẩm này.) Viết câu nhận việc có điều kiện.",
+   m: ["Dạ em sẵn sàng hỗ trợ. Để dạy đúng, em cần được học sản phẩm này trước và có tài liệu chuẩn. Anh sắp xếp giúp em buổi học trước thứ Tư được không ạ?"], y: "Không từ chối, cũng không nhận mù. Nêu điều kiện để làm tốt, bằng văn bản nếu cần." },
+ { id: "r7", t: "ranhgioi", f: "captren", e: ["biep", "ghinhan"], w: "Sau cuộc họp", s: "Cuộc họp giao việc rất mơ hồ, không ai nói rõ ai làm gì.", k: "Viết email 3 dòng chốt lại.",
+   m: ["Em tóm tắt lại sau họp: 1) Em phụ trách bảng số liệu, hạn thứ Sáu. 2) Chị Mai phụ trách slide, hạn thứ Năm. 3) Anh duyệt bản cuối sáng thứ Hai. Anh chị xác nhận giúp em nhé."], y: "Văn bản ngắn là tấm khiên nhẹ nhàng nhất chống hiểu lầm và bị phủ nhận về sau." },
+ { id: "r8", t: "ranhgioi", f: "captren", e: ["biep"], w: "Cấp trên (lần thứ 3)", s: "Thôi mà, ở lại chút xíu thôi, có sao đâu.", k: "(Bạn đã từ chối 2 lần.) Viết câu lặp lại bình tĩnh.",
+   m: ["Tối nay em không ở lại được ạ. Sáng mai 7 giờ em làm phần này."], y: "Lặp lại đúng câu cũ, cùng giọng. Không thêm lý do mới, không cáu." }
+);
+
+</script>
+<script>
+/* ===================== CẤU HÌNH & LƯU TRỮ ===================== */
+/* TT_API: URL ứng dụng web Apps Script. Để trống = chế độ thử trên máy (không cổng đăng ký, dữ liệu ACIM lưu tạm trên máy). */
+const TT_API="https://script.google.com/macros/s/AKfycbxSYS9wAzzrG92uea2QCzTqdag654SQw-Sr-beY449tKkr5Tpy-2-uNxmAVcJVfOOiI/exec";
+const MOCK=!TT_API&&/[?&]mock=1/.test(location.search);
+const ONLINE=!!TT_API||MOCK;
+const APPROVED="Đã duyệt";
+const KEY="ttt_v1", JKEY="ttt_journal", AKEY="ttt_admin", CKEY="ttt_acim";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const dstr=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const todayStr=()=>dstr(new Date());
+const daysBetween=(a,b)=>Math.round((new Date(b+"T00:00:00")-new Date(a+"T00:00:00"))/864e5);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const TECH=Object.fromEntries(TECHS.map(t=>[t.id,t]));
+const BLANK=()=>({name:"",dates:{},sessions:0,garden:0,drops:0,errs:{},weak:{},seen:{},techCount:{},mine:[],day:1,lastDay:"",acimCur:0,acimDate:"",big:false});
+let S=BLANK();
+function loadJ(k,d){try{const r=localStorage.getItem(k);return r?JSON.parse(r):d;}catch(e){return d;}}
+function saveJ(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+S=Object.assign(BLANK(),loadJ(KEY,{}));
+let JOURNAL=loadJ(JKEY,[]);
+let ACACHE=loadJ(CKEY,{});              // {n:{t,raw}} bài ACIM đã tải về máy người tạo trang
+let ADMIN=loadJ(AKEY,"");              // mã quản trị (chỉ trên máy người tạo trang)
+const ST={code:"",status:"",name:"",mode:"local",timer:null,busy:false,again:false,loading:false};
+ST.code=loadJ(KEY+"_code","");
+ST.loading=ONLINE&&!!ST.code;
+
+/* ---------- máy chủ giả lập (?mock=1) để tự thử cổng đăng ký mà không cần Apps Script ---------- */
+const MOCKDB=loadJ("ttt_mockdb",{users:{},acim:{},seq:0});
+const MOCKAPI={
+  api_register(n){MOCKDB.seq++;const c="TT26"+pad(MOCKDB.seq);MOCKDB.users[c]={name:n,status:"Chờ duyệt",state:"{}"};saveJ("ttt_mockdb",MOCKDB);return {code:c,status:"Chờ duyệt",name:n};},
+  api_login(c){const u=MOCKDB.users[c];return u?{ok:true,code:c,name:u.name,status:u.status,state:u.status===APPROVED?u.state:"{}"}:{ok:false};},
+  api_save(c,s){const u=MOCKDB.users[c];if(!u||u.status!==APPROVED)return {ok:false,status:u&&u.status};u.state=s;saveJ("ttt_mockdb",MOCKDB);return {ok:true};},
+  api_admin(k){return {ok:k==="QT-THU"};},
+  api_acim_list(k){if(k!=="QT-THU")throw new Error("Sai mã quản trị.");return Object.keys(MOCKDB.acim).map(n=>({n:+n,t:MOCKDB.acim[n].t}));},
+  api_acim_get(k,n){if(k!=="QT-THU")throw new Error("Sai mã quản trị.");const x=MOCKDB.acim[n];return x?{n:+n,t:x.t,raw:x.raw}:null;},
+  api_acim_save(k,items,mode){if(k!=="QT-THU")throw new Error("Sai mã quản trị.");let saved=0,skipped=0;
+    items.forEach(it=>{const o=MOCKDB.acim[it.n];if(o&&mode==="skip"){skipped++;return;}
+      MOCKDB.acim[it.n]=o&&mode==="append"?{t:o.t||it.t,raw:o.raw+"\n\n"+it.raw}:{t:it.t,raw:it.raw};saved++;});
+    saveJ("ttt_mockdb",MOCKDB);return {saved,skipped};}
+};
+/* Chế độ thử trên máy (không API): ACIM lưu tạm trên máy */
+const LOCALAPI={
+  api_admin(){return {ok:true};},
+  api_acim_list(){return Object.keys(ACACHE).map(n=>({n:+n,t:ACACHE[n].t}));},
+  api_acim_get(k,n){const x=ACACHE[n];return x?{n:+n,t:x.t,raw:x.raw}:null;},
+  api_acim_save(k,items,mode){let saved=0,skipped=0;items.forEach(it=>{const o=ACACHE[it.n];if(o&&mode==="skip"){skipped++;return;}
+    ACACHE[it.n]=o&&mode==="append"?{t:o.t||it.t,raw:o.raw+"\n\n"+it.raw}:{t:it.t,raw:it.raw};saved++;});saveJ(CKEY,ACACHE);return {saved,skipped};}
+};
+function gas(fn,...a){
+  if(MOCK) return new Promise((res,rej)=>setTimeout(()=>{try{res(MOCKAPI[fn](...a));}catch(e){rej(e);}},250));
+  if(!TT_API) return new Promise((res,rej)=>{try{res(LOCALAPI[fn](...a));}catch(e){rej(e);}});
+  return fetch(TT_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn,args:a})})
+    .then(r=>r.json()).then(j=>{if(j.error)throw new Error(j.error);return j.result;});
+}
+const isAdmin=()=>!TT_API&&!MOCK?true:!!ADMIN;
+function setCode(c){ST.code=c;saveJ(KEY+"_code",c);}
+function save(){
+  saveJ(KEY,S);
+  if(ST.mode==="gas"){clearTimeout(ST.timer);ST.timer=setTimeout(push,1500);}
+}
+async function push(){
+  if(ST.busy){ST.again=true;return;} ST.busy=true;
+  try{const r=await gas("api_save",ST.code,JSON.stringify(S));
+    if(!r||!r.ok){if(r&&r.status){ST.status=r.status;route();}}}
+  catch(e){setTimeout(save,8000);}
+  ST.busy=false; if(ST.again){ST.again=false;push();}
+}
+async function login(code){
+  const r=await gas("api_login",code);
+  if(!r||!r.ok) return null;
+  if(r.code!==ST.code) S=BLANK();
+  setCode(r.code); ST.status=r.status; ST.name=r.name;
+  if(r.status===APPROVED){
+    try{const o=JSON.parse(r.state||"{}");if(o&&o.dates)S=Object.assign(BLANK(),o);}catch(e){}
+    if(!S.name) S.name=lastName(r.name);
+    ST.mode="gas"; saveJ(KEY,S);
+  } else ST.mode="local";
+  return r;
+}
+function lastName(n){const p=String(n||"").trim().split(/\s+/);return p[p.length-1]||"";}
+
+/* ===================== TIỆN ÍCH GIAO DIỆN ===================== */
+let lockUntil=0;
+function guard(fn){return e=>{const t=Date.now();if(t<lockUntil)return;lockUntil=t+600;fn(e);};}
+function toast(m,ms){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),ms||2600);}
+function leaves(){const em=["🍃","🌿","🌸","✨","🍀"];for(let i=0;i<14;i++){const s=document.createElement("span");s.className="leaf";s.textContent=em[i%em.length];
+  s.style.left=Math.random()*100+"vw";s.style.animationDelay=(Math.random()*.8)+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),4200);}}
+const VIEWS=["gate","home","train","sess","jour","acim"];
+function show(v){VIEWS.forEach(x=>$(x).hidden=x!==v);document.body.classList.toggle("focus",v==="sess"||v==="gate"||v==="acim");
+  document.querySelectorAll("#tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));window.scrollTo(0,0);}
+function streak(){let n=0;const d=new Date();if(!S.dates[todayStr()])d.setDate(d.getDate()-1);
+  while(S.dates[dstr(d)]){n++;d.setDate(d.getDate()-1);}return n;}
+function bigFont(){document.body.classList.toggle("big",!!S.big);}
+
+/* ===================== THẺ "NGÀY N" ===================== */
+function acimNo(){ if(!S.acimCur||!S.acimDate) return 0; return Math.max(1,Math.min(365,S.acimCur+daysBetween(S.acimDate,todayStr()))); }
+function cardHTML(){
+  const n=acimNo(), A=isAdmin()&&n?ACACHE[n]:null;
+  if(A){
+    return `<div class="dcard"><div class="day">Ngày ${n}</div><div class="ttl">${esc(A.t)}</div>
+      <details><summary>Xem hướng dẫn bài</summary><div class="raw">${esc(A.raw)}</div></details>
+      <div class="src">Bài ACIM của bạn · chỉ bạn thấy</div></div>`;
+  }
+  const C=CARDS[(S.day-1)%CARDS.length];
+  const miss=isAdmin()&&n?`<div class="src">Bài ACIM số ${n} chưa có trong kho · <a href="#" id="goAcim">Nạp bài</a></div>`:"";
+  return `<div class="dcard"><div class="day">Ngày ${S.day}</div><div class="ttl">${esc(C.t)}</div>${C.l.map(x=>`<div class="ln">${esc(x)}</div>`).join("")}${miss}</div>`;
+}
+async function ensureAcim(n){
+  if(!isAdmin()||!n||ACACHE[n]) return;
+  try{const r=await gas("api_acim_get",ADMIN,n); if(r&&r.raw){ACACHE[n]={t:r.t,raw:r.raw};saveJ(CKEY,ACACHE);if(!$("home").hidden)renderHome();}}catch(e){}
+}
+
+/* ===================== HÔM NAY ===================== */
+const HELLO=[
+ "Bình an không đợi ở cuối con đường. Bình an là cách mình bước đi hôm nay.",
+ "Lời nói dịu dàng nhất đến từ một trái tim đã đủ lặng.",
+ "Mỗi lần chọn lắng nghe thay vì phản ứng, mình lại gần hơn với chính mình.",
+ "Hôm nay, hãy để một câu nói của mình làm ai đó nhẹ lòng hơn.",
+ "Không cần thắng ai cả. Chỉ cần thật với chính mình.",
+ "Chậm lại một nhịp, thế giới cũng dịu đi một chút.",
+ "Khi lòng biết ơn lên tiếng, cái tôi tự khắc nhỏ lại.",
+ "Mình không cần hoàn hảo để bình an. Mình chỉ cần có mặt.",
+ "Có những lời nói chữa lành, và mình có thể là người nói ra chúng.",
+ "Điều mình thấy ở người khác, nhiều khi là điều mình đang mang trong lòng."
+];
+function suggestTech(){const c=S.techCount||{};return TECHS.slice().sort((a,b)=>(c[a.id]||0)-(c[b.id]||0))[0];}
+function renderHome(){
+  const nm=S.name||lastName(ST.name);
+  $("hHello").textContent=nm?`Chào ${nm} 🌿`:"Chào bạn 🌿";
+  const gap=S.lastDay?daysBetween(S.lastDay,todayStr()):0;
+  $("hSub").textContent=gap>=2?"Lâu rồi mới gặp lại. Không sao cả, bình an vẫn luôn chờ mình quay về.":HELLO[new Date().getDate()%HELLO.length];
+  $("hNameBox").hidden=!!nm;
+  $("hCard").innerHTML=cardHTML();
+  const g=$("goAcim"); if(g) g.onclick=e=>{e.preventDefault();openAcim();};
+  const doneToday=!!S.dates[todayStr()];
+  const t=suggestTech();
+  $("hStart").textContent=doneToday?"Luyện thêm một buổi":"Bắt đầu buổi hôm nay · 15 phút";
+  $("hSuggest").textContent=doneToday?"Hôm nay bạn đã luyện rồi 🌱 Thêm buổi nữa nếu muốn.":`Gợi ý hôm nay: ${t.ic} ${t.n}`;
+  $("hFeels").innerHTML=Object.entries(FEELS).map(([k,v])=>`<span class="chip" data-f="${k}">${esc(v.n)}</span>`).join("");
+  $("hFeels").querySelectorAll(".chip").forEach(c=>c.onclick=guard(()=>startSession({feel:c.dataset.f})));
+  $("hStat").innerHTML=`<div><b>${streak()}</b><span class="small">ngày liên tiếp</span></div><div><b>${S.garden}</b><span class="small">mầm bình an</span></div><div><b>${S.sessions}</b><span class="small">buổi đã luyện</span></div>`;
+  ensureAcim(acimNo());
+}
+
+/* ===================== TỰ GÕ TÌNH HUỐNG → GỢI Ý BÀI ===================== */
+const HAS_ACC=/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+const strip=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D");
+function tok(s,noAcc){s=s.normalize("NFC").toLowerCase();if(noAcc)s=strip(s);return " "+s.replace(/[^\p{L}\p{N}]+/gu," ").trim()+" ";}
+function scoreKW(text,map){
+  const noAcc=!HAS_ACC.test(text), t=tok(text,noAcc), sc={};
+  Object.entries(map).forEach(([k,list])=>{let n=0;list.forEach(w=>{if(t.includes(tok(w,noAcc)))n++;});if(n)sc[k]=n;});
+  return Object.entries(sc).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+}
+function analyzeOwn(text){
+  const feels=scoreKW(text,FEEL_KW), fields=scoreKW(text,FIELD_KW);
+  const feel=feels[0]||"", field=fields[0]||"";
+  let techs=feel?FEELS[feel].t.slice():[];
+  (feels[1]?FEELS[feels[1]].t:[]).forEach(t=>{if(!techs.includes(t))techs.push(t);});
+  if(techs.length<3) (field==="banthan"?["doikhung","vitri","muctieu"]:["cauhoi","doikhung","vitri"]).forEach(t=>{if(!techs.includes(t))techs.push(t);});
+  return {feel,field,techs:techs.slice(0,3)};
+}
+function renderOwn(){
+  const text=$("hOwn").value.trim(), R=$("hOwnRes");
+  if(text.replace(/\s/g,"").length<10){R.innerHTML=`<div class="note">Kể thêm một chút nhé: ai nói gì, mình đang thấy sao.</div>`;return;}
+  const a=analyzeOwn(text);
+  const head=a.feel?`Mình nghe thấy: <b>${esc(FEELS[a.feel].n.replace(/^Mình /,"bạn "))}</b>${a.field?` · ${esc(FIELDS[a.field])}`:""}`
+    :`Mình chưa đoán chắc được cảm xúc của bạn${a.field?` (${esc(FIELDS[a.field])})`:""}. Bạn chọn cách muốn thử nhé.`;
+  R.innerHTML=`<div class="good" style="margin-top:10px">${head}</div><b>Thử luyện bằng</b>
+    ${a.techs.map((t,i)=>`<button class="btn opt${i===0?" soft":""}" data-t="${t}">${TECH[t].ic} <b>${esc(TECH[t].n)}</b>${i===0?" · gợi ý":""}<br><span class="small">${esc(TASKOWN[t])}</span></button>`).join("")}
+    <details><summary>Kỹ thuật khác</summary><div class="chips">${TECHS.filter(t=>!a.techs.includes(t.id)).map(t=>`<span class="chip" data-t="${t.id}">${t.ic} ${esc(t.n)}</span>`).join("")}</div></details>
+    <label class="check"><input type="checkbox" id="hOwnKeep"> Lưu vào “Tình huống của tôi” để luyện lại sau</label>`;
+  R.querySelectorAll("[data-t]").forEach(b=>b.onclick=guard(()=>{
+    const t=b.dataset.t;
+    if($("hOwnKeep").checked&&(S.mine||[]).length<30){S.mine.unshift({w:"Mình",s:text.slice(0,400),t});save();}
+    $("hOwn").value=""; R.innerHTML="";
+    startSession({own:{text:text.slice(0,400),t,feel:a.feel,field:a.field}});
+  }));
+}
+
+/* ===================== CHỌN CHỦ ĐỀ ===================== */
+const PICK={tech:"",field:"",feel:""};
+function chipGroup(el,obj,key){
+  el.innerHTML=Object.entries(obj).map(([k,v])=>`<span class="chip${PICK[key]===k?" on":""}" data-k="${k}">${esc(v)}</span>`).join("");
+  el.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{PICK[key]=PICK[key]===c.dataset.k?"":c.dataset.k;renderTrain();});
+}
+function filterScen(o){
+  return SCEN.filter(s=>(!o.tech||s.t===o.tech)&&(!o.field||s.f===o.field)&&(!o.feel||s.e.includes(o.feel)));
+}
+function renderTrain(){
+  $("cTech").innerHTML=TIERS.map(T=>`<div style="width:100%"><span class="small" style="color:var(--plum);font-weight:600">${esc(T.n)}</span><div class="chips">${T.t.map(id=>`<span class="chip${PICK.tech===id?" on":""}" data-k="${id}">${TECH[id].ic} ${esc(TECH[id].n)}</span>`).join("")}</div></div>`).join("");
+  $("cTech").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{PICK.tech=PICK.tech===c.dataset.k?"":c.dataset.k;renderTrain();});
+  chipGroup($("cField"),FIELDS,"field");
+  chipGroup($("cFeel"),Object.fromEntries(Object.entries(FEELS).map(([k,v])=>[k,v.n])),"feel");
+  const n=filterScen(PICK).length;
+  $("cCount").textContent=n?`Có ${n} tình huống phù hợp.`:"Chưa có tình huống đúng cả 3 lựa chọn. Bỏ bớt 1 lựa chọn nhé.";
+  $("cGo").disabled=!n;
+  const w=Object.keys(S.weak||{}).filter(id=>SCEN.some(s=>s.id===id)).length;
+  $("cWeak").textContent=w?`🔁 Ôn chỗ hay vấp (${w})`:"🔁 Ôn chỗ hay vấp";
+  $("cWeak").disabled=!w;
+  $("mTech").innerHTML=TECHS.map(t=>`<option value="${t.id}">${t.ic} ${esc(t.n)}</option>`).join("");
+  renderMine();
+}
+function renderMine(){
+  const L=S.mine||[];
+  $("mList").innerHTML=L.length?L.map((m,i)=>`<div class="list-item"><span class="small">${esc(m.w)} · ${TECH[m.t].ic} ${esc(TECH[m.t].n)}</span><br>“${esc(m.s)}”
+    <div class="row" style="margin-top:6px"><button class="btn soft" data-i="${i}" data-a="go">Luyện</button><button class="btn" data-i="${i}" data-a="del">Xóa</button></div></div>`).join("")
+    :`<p class="small">Chưa có tình huống nào.</p>`;
+  $("mList").querySelectorAll("button").forEach(b=>b.onclick=guard(()=>{const i=+b.dataset.i;
+    if(b.dataset.a==="go") return startSession({mine:L[i]});
+    if(b.dataset.armed){L.splice(i,1);save();renderMine();toast("Đã xóa");}
+    else{b.dataset.armed=1;b.textContent="Bấm lần nữa để xóa";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Xóa";}},3000);}}));
+}
+
+/* ===================== BUỔI TẬP 5 BƯỚC ===================== */
+let SS=null;
+function chooseScens(o){
+  if(o.mine) return [{id:"mine",t:o.mine.t,f:"",e:[],w:o.mine.w,s:o.mine.s,k:TASKOWN[o.mine.t],m:[],y:"",mine:true}];
+  if(o.own){
+    const own={id:"own",t:o.own.t,f:o.own.field,e:[],w:"Chuyện bạn đang gặp",s:o.own.text,k:TASKOWN[o.own.t],m:[],y:"",mine:true};
+    const seen=S.seen||{}, sc=s=>(s.f===o.own.field?2:0)+(s.e.includes(o.own.feel)?1:0);
+    const sample=SCEN.filter(s=>s.t===o.own.t).sort((a,b)=>sc(b)-sc(a)||(seen[a.id]||0)-(seen[b.id]||0))[0];
+    return sample?[own,sample]:[own];
+  }
+  let pool;
+  if(o.weak) pool=SCEN.filter(s=>S.weak[s.id]);
+  else if(o.feel&&!o.tech&&!o.field){const ts=FEELS[o.feel].t;pool=SCEN.filter(s=>s.e.includes(o.feel));if(pool.length<2)pool=pool.concat(SCEN.filter(s=>ts.includes(s.t)&&!pool.includes(s)));}
+  else pool=filterScen(o);
+  if(!pool.length) pool=SCEN.slice();
+  const seen=S.seen||{};
+  pool=pool.slice().sort((a,b)=>(seen[a.id]||0)-(seen[b.id]||0)||Math.random()-.5);
+  // ưu tiên 2 tình huống cùng kỹ thuật để bước "Hiểu" khớp
+  const first=pool[0], second=pool.find(s=>s!==first&&s.t===first.t)||pool.find(s=>s!==first);
+  return second?[first,second]:[first];
+}
+function startSession(o){
+  if(o.random){const t=pick(TECHS).id;o={tech:t};}
+  if(!o.tech&&!o.field&&!o.feel&&!o.mine&&!o.weak&&!o.own) o={tech:suggestTech().id};
+  const sc=chooseScens(o), tech=TECH[sc[0].t];
+  const steps=[{k:"lang"},{k:"hieu"}].concat(sc.map((s,i)=>({k:"luyen",s,i}))).concat([{k:"soi"},{k:"mang"}]);
+  SS={o,tech,steps,at:0,ans:{},quizDone:false,q:pick(tech.quiz),refl:pick(REFLECT),mang:pick(tech.mang),notes:0};
+  show("sess"); renderStep();
+}
+function stepBar(){$("sSteps").innerHTML=SS.steps.map((_,i)=>`<i class="${i<=SS.at?"on":""}"></i>`).join("");$("sBack").style.visibility=SS.at?"visible":"hidden";}
+function next(){if(SS.at<SS.steps.length-1){SS.at++;renderStep();}}
+function renderStep(){
+  stepBar(); stopRec(); const st=SS.steps[SS.at], B=$("sBody"), T=SS.tech;
+  if(st.k==="lang"){
+    B.innerHTML=`<h2>1 · Lặng</h2>${cardHTML()}
+      <div class="breath" id="br">sẵn sàng</div>
+      <button class="btn soft" id="brGo" style="width:100%">Thở cùng mình · 3 nhịp</button>
+      <p class="small" style="text-align:center">Hít vào 4 giây bằng mũi · thở ra 6 giây thật chậm</p>
+      <button class="btn main" id="nx" style="margin-top:8px">Mình đã sẵn sàng ›</button>`;
+    const g=$("goAcim"); if(g) g.onclick=e=>{e.preventDefault();openAcim();};
+    $("brGo").onclick=guard(breathe); $("nx").onclick=guard(next); ensureAcim(acimNo());
+  }
+  else if(st.k==="hieu"){
+    const q=SS.q;
+    B.innerHTML=`<h2>2 · Hiểu: ${T.ic} ${esc(T.n)}</h2>
+      <div class="box"><p>${esc(T.y)}</p><ol style="padding-left:20px;margin:8px 0">${T.c.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+      <div class="quote"><span class="who">Người kia nói</span>${esc(T.vd.say)}</div>
+      <div class="note">Dễ buột miệng: ${esc(T.vd.bad)}</div><div class="good">Thử: ${esc(T.vd.good)}</div>
+      <p class="small">⚠️ ${esc(T.bay)}</p>
+      ${T.ds?`<details><summary>Xem ${T.ds.length} mẫu chi tiết</summary>${T.ds.map((d,i)=>`${i===0||T.ds[i-1].g!==d.g?`<p class="small" style="color:var(--plum);font-weight:600;margin-top:10px">${esc(d.g)}</p>`:""}<div class="list-item"><b>${esc(d.n)}</b><br><span class="small">“${esc(d.vd)}”</span><br>→ ${esc(d.h)}</div>`).join("")}</details>`:""}</div>
+      <div class="box"><b>Thử nhanh</b><p>${esc(q.q)}</p>${q.o.map((x,i)=>`<button class="btn opt" data-i="${i}">${esc(x)}</button>`).join("")}<div id="qWhy"></div></div>
+      <button class="btn main" id="nx" ${SS.quizDone?"":"disabled"}>Tiếp ›</button>`;
+    B.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i; B.querySelectorAll(".opt").forEach((x,j)=>{x.classList.toggle("right",j===q.a);x.classList.toggle("wrong",j===i&&i!==q.a);});
+      $("qWhy").innerHTML=`<div class="${i===q.a?"good":"note"}">${i===q.a?"Đúng rồi. ":"Chưa đúng, không sao. "}${esc(q.w)}</div>`;
+      SS.quizDone=true; $("nx").disabled=false;});
+    $("nx").onclick=guard(next);
+  }
+  else if(st.k==="luyen"){
+    const s=st.s, a=SS.ans[st.i]||{text:"",checked:false,ticks:[]}; SS.ans[st.i]=a;
+    const total=SS.steps.filter(x=>x.k==="luyen").length;
+    B.innerHTML=`<h2>3 · Luyện${total>1?` (${st.i+1}/${total})`:""}</h2>
+      <p class="small">${s.f?esc(FIELDS[s.f])+" · ":""}${TECH[s.t].ic} ${esc(TECH[s.t].n)}</p>
+      <div class="quote"><span class="who">${esc(s.w)}</span>${esc(s.s)}</div>
+      <p><b>${esc(s.k)}</b></p>
+      <textarea id="ans" placeholder="Viết câu bạn sẽ nói… (trên iPhone có thể bấm micro trên bàn phím để đọc)">${esc(a.text)}</textarea>
+      <div class="row" style="margin-top:8px"><button class="btn" id="recB">🎙️ Nói to & nghe lại</button></div><div id="recOut"></div>
+      <button class="btn main" id="chk" style="margin-top:10px">Đối chiếu</button>
+      <div id="res"></div>`;
+    $("ans").oninput=()=>{a.text=$("ans").value;};
+    $("recB").onclick=guard(toggleRec);
+    $("chk").onclick=guard(()=>{a.text=$("ans").value.trim();checkAnswer(s,a);});
+    if(a.checked) checkAnswer(s,a,true);
+  }
+  else if(st.k==="soi"){
+    B.innerHTML=`<h2>4 · Soi lại mình</h2>
+      <div class="dcard"><div class="ttl" style="margin-bottom:0">${esc(SS.refl)}</div></div>
+      <p class="small" style="margin-top:12px">Viết vài dòng thật lòng. Không ai đọc được ngoài bạn.</p>
+      <textarea id="refl" placeholder="Mình nhận ra…">${esc(SS.reflText||"")}</textarea>
+      <button class="btn main" id="rSave" style="margin-top:10px">Lưu vào nhật ký ›</button>
+      <button class="btn" id="rSkip" style="width:100%;margin-top:8px">Để sau ›</button>`;
+    $("refl").oninput=()=>{SS.reflText=$("refl").value;};
+    $("rSave").onclick=guard(()=>{const t=$("refl").value.trim();
+      if(t.length<5){toast("Viết thêm vài chữ nhé, hoặc bấm “Để sau”.");return;}
+      if(!SS.reflSaved){JOURNAL.unshift({d:todayStr(),q:SS.refl,a:t.slice(0,2000)});JOURNAL=JOURNAL.slice(0,400);saveJ(JKEY,JOURNAL);SS.reflSaved=true;}
+      next();});
+    $("rSkip").onclick=guard(next);
+  }
+  else if(st.k==="mang"){
+    B.innerHTML=`<h2>5 · Mang theo hôm nay</h2>
+      <div class="box"><p style="font-size:18px">${esc(SS.mang)}</p></div>
+      <p class="small">Một việc nhỏ thôi. Tối nay nhớ lại xem mình đã làm chưa.</p>
+      <button class="btn plum" id="done">Hoàn thành buổi tập 🌱</button>`;
+    $("done").onclick=guard(finish);
+  }
+}
+let brT=[];
+function breathe(){
+  const b=$("br"); if(!b) return; brT.forEach(clearTimeout); brT=[]; let t=0;
+  for(let i=0;i<3;i++){
+    brT.push(setTimeout(()=>{if(!b.isConnected)return;b.className="breath in";b.textContent="hít vào";},t)); t+=4000;
+    brT.push(setTimeout(()=>{if(!b.isConnected)return;b.className="breath out";b.textContent="thở ra";},t)); t+=6000;
+  }
+  brT.push(setTimeout(()=>{if(b.isConnected){b.className="breath";b.textContent="bình an 🌿";}},t));
+}
+function lint(text,tech){
+  const out=[];
+  LINT.forEach(L=>{
+    if(L.only&&!L.only.includes(tech)) return;
+    if(L.k==="cauhoi_thieu"){ if(!/\?/.test(text)) out.push(L); return; }
+    if(L.min){ const m=text.match(L.r); if(m&&m.length>=L.min) out.push(L); return; }
+    if(L.r.test(text)&&(!L.test||L.test(text))) out.push(L);
+  });
+  return out;
+}
+function checkAnswer(s,a,again){
+  const R=$("res");
+  if(a.text.replace(/\s/g,"").length<12){
+    R.innerHTML=`<div class="note"><b>Chưa đối chiếu.</b> Câu trả lời còn quá ngắn để soi. Hãy viết trọn một câu bạn thật sự sẽ nói.</div>`; return;
+  }
+  const notes=lint(a.text,s.t);
+  if(!again&&!a.checked){ notes.forEach(L=>{S.errs[L.k]=(S.errs[L.k]||0)+1;}); SS.notes+=notes.length; }
+  a.checked=true;
+  const models=s.mine?`<div class="box" style="background:var(--surface2)"><b>Đây là tình huống của bạn</b> nên không có câu mẫu. Đối chiếu theo các bước:<ol style="padding-left:20px">${TECH[s.t].c.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`
+    :`<b>Vài cách nói khác để tham khảo</b>${s.m.map(x=>`<div class="model">${esc(x)}</div>`).join("")}<p class="small">${esc(s.y)}</p>`;
+  R.innerHTML=`<div style="margin-top:12px">${notes.length?`<b>Gợi ý nhẹ</b>${notes.map(L=>`<div class="note">${esc(L.n)}</div>`).join("")}`
+      :`<div class="good">Mình không thấy lỗi quen nào trong câu của bạn 🌿</div>`}
+    ${models}
+    <b>Tự soi câu của mình</b>
+    ${CHECKS.map((c,i)=>`<label class="check"><input type="checkbox" data-i="${i}" ${a.ticks[i]?"checked":""}> ${esc(c)}</label>`).join("")}
+    <div class="row" style="margin-top:8px"><button class="btn" id="rw">✏️ Viết lại</button><button class="btn" id="dis">Mình nhìn khác</button></div>
+    <button class="btn main" id="nx" style="margin-top:8px">Tiếp ›</button></div>`;
+  R.querySelectorAll("input[type=checkbox]").forEach(x=>x.onchange=()=>{a.ticks[+x.dataset.i]=x.checked;});
+  $("rw").onclick=()=>{$("ans").focus();$("ans").scrollIntoView({block:"center"});};
+  $("dis").onclick=()=>{a.disagree=true;toast("Cảm ơn bạn. Cách của bạn vẫn được tôn trọng 👍");};
+  $("nx").onclick=guard(()=>{
+    const n=a.ticks.filter(Boolean).length;
+    if(!s.mine){ if(n>=3) delete S.weak[s.id]; else S.weak[s.id]=1; S.seen[s.id]=(S.seen[s.id]||0)+1; if(n>=3) S.drops++; }
+    next();});
+}
+function finish(){
+  const t=todayStr(), first=!S.dates[t];
+  S.dates[t]=(S.dates[t]||0)+1; S.sessions++; S.garden++;
+  S.techCount[SS.tech.id]=(S.techCount[SS.tech.id]||0)+1;
+  if(first&&S.lastDay&&S.lastDay!==t) S.day++;
+  S.lastDay=t; save(); leaves();
+  const g=gardenStage();
+  SS=null; show("home"); renderHome();
+  toast(`Thêm một mầm bình an 🌱 · ${g.n}`,3200);
+}
+
+/* ---------- ghi âm để nghe lại (xin quyền micro khi bấm) ---------- */
+let REC=null;
+async function toggleRec(){
+  if(REC&&REC.state==="recording"){REC.stop();return;}
+  if(!navigator.mediaDevices||!window.MediaRecorder){toast("Máy này chưa ghi âm được trong trình duyệt.");return;}
+  let stream; try{stream=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){toast("Chưa có quyền micro. Mở bằng Safari/Chrome và cho phép micro nhé.");return;}
+  const chunks=[]; REC=new MediaRecorder(stream);
+  REC.ondataavailable=e=>chunks.push(e.data);
+  REC.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const b=$("recB");if(b)b.textContent="🎙️ Nói lại";
+    const o=$("recOut"); if(o){o.innerHTML="";const au=document.createElement("audio");au.controls=true;au.src=URL.createObjectURL(new Blob(chunks,{type:REC.mimeType||"audio/mp4"}));au.style.width="100%";o.appendChild(au);}};
+  REC.start(); $("recB").textContent="⏹ Dừng ghi";
+}
+function stopRec(){if(REC&&REC.state==="recording")REC.stop();}
+
+/* ===================== HÀNH TRÌNH ===================== */
+const STAGES=[[0,"Hạt giống","🌰"],[1,"Mầm non","🌱"],[5,"Chồi xanh","🌿"],[12,"Cây nhỏ","🪴"],[25,"Cây lớn","🌳"],[50,"Vườn nở hoa","🌸"]];
+function gardenStage(){let s=STAGES[0],nx=null;STAGES.forEach((x,i)=>{if(S.garden>=x[0]){s=x;nx=STAGES[i+1]||null;}});return {n:s[1]+" "+s[2],ic:s[2],nx};}
+function renderJour(){
+  const g=gardenStage();
+  $("gStage").textContent=`${g.n}${g.nx?` · còn ${g.nx[0]-S.garden} buổi nữa thành ${g.nx[1]} ${g.nx[2]}`:""}`;
+  const k=Math.min(S.garden,60); $("gGarden").textContent=k?Array.from({length:k},(_,i)=>i%7===6?"🌸":i%3===2?"🌿":"🌱").join(""):"🌰 Buổi đầu tiên sẽ gieo mầm đầu tiên.";
+  $("jStat").innerHTML=`<div><b>${streak()}</b><span class="small">ngày liên tiếp</span></div><div><b>${S.drops}</b><span class="small">câu tự thấy ổn</span></div><div><b>${Object.keys(S.dates).length}</b><span class="small">ngày đã luyện</span></div>`;
+  const E=Object.entries(S.errs||{}).filter(([k,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  const W=Object.keys(S.weak||{}).filter(id=>SCEN.some(s=>s.id===id)).length;
+  $("jErrs").innerHTML=(E.length?E.map(([k,v])=>`<div class="list-item">${esc(LINT_NAME[k]||k)} <span class="small">· ${v} lần</span></div>`).join(""):`<p class="small">Chưa có. Mỗi lần đối chiếu, các lỗi quen sẽ được ghi ở đây.</p>`)
+    +(W?`<button class="btn soft" id="jWeak" style="width:100%;margin-top:8px">Ôn ${W} tình huống chưa vững</button>`:"");
+  if($("jWeak")) $("jWeak").onclick=guard(()=>startSession({weak:true}));
+  $("jJournal").innerHTML=JOURNAL.length?JOURNAL.slice(0,30).map((j,i)=>`<div class="list-item"><span class="small">${esc(j.d)} · ${esc(j.q)}</span><br>${esc(j.a)}
+     <br><button class="link" data-i="${i}">Xóa</button></div>`).join(""):`<p class="small">Chưa có trang nào. Bước 4 của mỗi buổi sẽ ghi vào đây.</p>`;
+  $("jJournal").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    if(b.dataset.armed){JOURNAL.splice(+b.dataset.i,1);saveJ(JKEY,JOURNAL);renderJour();}
+    else{b.dataset.armed=1;b.textContent="Bấm lần nữa để xóa";}});
+  // ACIM
+  const A=$("jAcim"); A.hidden=!isAdmin();
+  if(isAdmin()){
+    const n=acimNo();
+    A.innerHTML=`<b>🌈 Bài ACIM của tôi</b><p class="small">Chỉ hiện trên máy của người tạo trang.</p>
+      <label for="acCur">Hôm nay tôi đang ở bài số</label>
+      <div class="row"><button class="btn" id="acM">−</button><input id="acCur" type="number" min="1" max="365" value="${n||""}" placeholder="VD: 1" style="flex:1;text-align:center"><button class="btn" id="acP">+</button></div>
+      <p class="small">Mỗi ngày app tự tăng 1 bài. Ngày ôn lại thì bấm − để giữ nguyên.</p>
+      <button class="btn soft" id="acOpen" style="width:100%;margin-top:6px">📥 Nạp bài ACIM</button>`;
+    const setN=v=>{v=Math.max(1,Math.min(365,v|0));S.acimCur=v;S.acimDate=todayStr();save();$("acCur").value=v;ensureAcim(v);};
+    $("acCur").onchange=()=>setN(+$("acCur").value);
+    $("acM").onclick=()=>setN((acimNo()||2)-1); $("acP").onclick=()=>setN((acimNo()||0)+1);
+    $("acOpen").onclick=guard(openAcim);
+  }
+  $("adminBox").hidden=!ONLINE||isAdmin()&&!!ADMIN;
+  $("pOut").hidden=!ONLINE||!ST.code;
+  $("pInfo").textContent=ONLINE?(ST.code?`Mã của bạn: ${ST.code}${ADMIN?" · đang là người tạo trang":""}`:""):"Chế độ thử trên máy: dữ liệu chỉ lưu ở trình duyệt này.";
+  $("rHour").innerHTML=[5,6,7,8,12,20,21,22].map(h=>`<option value="${h}" ${h===21?"selected":""}>${pad(h)}:00</option>`).join("");
+}
+function remindICS(hh){
+  const d=new Date();d.setDate(d.getDate()+1);const ymd=x=>x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate());
+  const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,""); const url=location.href.split(/[?#]/)[0];
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TuDuyTinhThuc//VI","CALSCALE:GREGORIAN","BEGIN:VEVENT",
+    "UID:ttt-"+Date.now()+"@tuduytinhthuc","DTSTAMP:"+stamp,"DTSTART:"+ymd(d)+"T"+pad(hh)+"0000","DURATION:PT15M","RRULE:FREQ=DAILY;COUNT=90",
+    "SUMMARY:🌤️ Tư duy tỉnh thức – 15 phút","DESCRIPTION:Đến giờ lặng và luyện lời nói: "+url,"URL:"+url,
+    "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Đến giờ luyện Tư duy tỉnh thức","TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+}
+function addReminder(hh){
+  const ics=remindICS(hh);
+  if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){location.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);}
+  else{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="nhac-tu-duy-tinh-thuc.ics";document.body.appendChild(a);a.click();a.remove();}
+  toast("Mở file lịch vừa tải và bấm Thêm để đặt nhắc mỗi ngày.",4000);
+}
+
+/* ===================== NẠP BÀI ACIM ===================== */
+let AC_LIST=null, AC_PARSED=[];
+function openAcim(){ if(!isAdmin()) return; show("acim"); $("acPrev").innerHTML=""; $("acViewOut").innerHTML=""; loadAcimList(); }
+function ranges(nums){const a=[];let s=null,p=null;nums.forEach(n=>{if(s===null){s=p=n;}else if(n===p+1)p=n;else{a.push(s===p?""+s:s+"–"+p);s=p=n;}});if(s!==null)a.push(s===p?""+s:s+"–"+p);return a;}
+async function loadAcimList(){
+  $("acProg").innerHTML=`<p class="small">Đang tải danh sách bài…</p>`;
+  try{AC_LIST=await gas("api_acim_list",ADMIN);}catch(e){$("acProg").innerHTML=`<div class="note">Chưa tải được: ${esc(e.message)}</div>`;return;}
+  const have=new Set(AC_LIST.map(x=>x.n)), miss=[];for(let i=1;i<=365;i++)if(!have.has(i))miss.push(i);
+  const r=ranges(miss);
+  $("acProg").innerHTML=`<b>Đã có ${have.size}/365 bài</b><div class="bar"><i style="width:${(have.size/365*100).toFixed(1)}%"></i></div>
+    <p class="small">${miss.length?`Còn thiếu: ${esc(r.slice(0,12).join(", "))}${r.length>12?"…":""}`:"Đủ 365 bài 🎉"}</p>`;
+}
+function parseAcim(raw,fallbackN){
+  const txt=raw.replace(/\r/g,"").trim(); if(!txt) return [];
+  const re=/(^|\n)[ \t]*(?:[*•\-]\s*)?[Bb][ÀàAa][Ii][ \t]*(?:[Tt][Ậậ][Pp][ \t]*)?(?:[Ss][Ốố][ \t]*)?0*(\d{1,3})[ \t]*[:：][ \t]*/g;
+  const hits=[]; let m; while((m=re.exec(txt))){hits.push({n:+m[2],start:m.index+m[1].length,body:re.lastIndex});}
+  if(!hits.length){ return fallbackN?[{n:fallbackN,t:txt.split("\n")[0].slice(0,200),raw:txt}]:[]; }
+  const pre=txt.slice(0,hits[0].start).trim(), map=new Map();
+  hits.forEach((h,i)=>{
+    const end=i+1<hits.length?hits[i+1].start:txt.length, seg=txt.slice(h.start,end).trim();
+    if(h.n<1||h.n>365) return;
+    const title=txt.slice(h.body,end).split("\n")[0].trim().slice(0,200);
+    if(map.has(h.n)){const o=map.get(h.n);o.raw+="\n\n"+seg;} else map.set(h.n,{n:h.n,t:title,raw:seg});
+  });
+  const items=[...map.values()];
+  if(pre&&items.length) items[0].raw=pre+"\n\n"+items[0].raw;
+  return items;
+}
+function renderParsed(){
+  const have=new Set((AC_LIST||[]).map(x=>x.n)), P=AC_PARSED;
+  if(!P.length){$("acPrev").innerHTML=`<div class="note">Chưa tìm thấy chữ “BÀI TẬP số:”. Hãy điền ô “đây là bài số” rồi bấm Tách bài lại.</div>`;return;}
+  const dup=P.filter(x=>have.has(x.n)).length;
+  $("acPrev").innerHTML=`<h3>Tìm thấy ${P.length} bài</h3>${P.map(x=>`<div class="list-item"><b>Bài ${x.n}</b>${have.has(x.n)?` <span class="small">· đã có</span>`:""}<br>${esc(x.t)}<br><span class="small">${x.raw.length} ký tự</span></div>`).join("")}
+    ${dup?`<label for="acMode">Với ${dup} bài đã có</label><select id="acMode"><option value="replace">Thay bằng bản mới</option><option value="append">Nối thêm vào cuối (khi Zalo cắt 1 bài thành 2 tin)</option><option value="skip">Bỏ qua, giữ bản cũ</option></select>`:""}
+    <button class="btn main" id="acSave" style="margin-top:10px">Lưu ${P.length} bài</button>`;
+  $("acSave").onclick=guard(async()=>{
+    const b=$("acSave"); b.disabled=true; b.textContent="Đang lưu…";
+    try{
+      const mode=$("acMode")?$("acMode").value:"replace";
+      const r=await gas("api_acim_save",ADMIN,P.map(x=>({n:x.n,t:x.t,raw:x.raw.slice(0,30000)})),mode);
+      P.forEach(x=>{delete ACACHE[x.n];}); if(TT_API||MOCK) saveJ(CKEY,ACACHE); else ACACHE=loadJ(CKEY,{});
+      toast(`Đã lưu ${r.saved} bài${r.skipped?`, bỏ qua ${r.skipped}`:""} 🌈`,3200);
+      $("acRaw").value=""; $("acNum").value=""; AC_PARSED=[]; $("acPrev").innerHTML=""; loadAcimList(); ensureAcim(acimNo());
+    }catch(e){b.disabled=false;b.textContent="Lưu lại";toast("Chưa lưu được: "+e.message,4000);}
+  });
+}
+
+/* ===================== ĐIỀU HƯỚNG ===================== */
+function route(){
+  bigFont();
+  if(ONLINE&&ST.status!==APPROVED){showGate();return;}
+  show("home"); renderHome();
+}
+function showGate(){
+  show("gate"); const has=!!ST.code;
+  $("gReg").hidden=has; $("gLogin").hidden=has; $("gWait").hidden=!has;
+  if(!has) return;
+  $("gWaitCode").textContent=ST.code;
+  if(ST.loading){$("gWaitT").textContent="Đang tải…";$("gWaitMsg").textContent="Đang kiểm tra mã của bạn.";return;}
+  $("gWaitT").textContent=ST.status==="Từ chối"?"Chưa được duyệt":"Đang chờ duyệt";
+  $("gWaitMsg").textContent=ST.status==="Từ chối"?"Mã này chưa được duyệt. Bạn có thể liên hệ người tạo trang.":"Bước 2/3: chờ người tạo trang duyệt (thường trong ngày). Khi được duyệt, mở lại trang này là vào được.";
+}
+document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>{
+  const v=b.dataset.v; show(v); if(v==="home")renderHome(); if(v==="train")renderTrain(); if(v==="jour")renderJour();});
+$("hStart").onclick=guard(()=>startSession({}));
+$("hOwnGo").onclick=guard(renderOwn);
+$("hNameOk").onclick=()=>{const v=$("hName").value.trim().slice(0,30);if(v){S.name=v;save();renderHome();}};
+$("cGo").onclick=guard(()=>startSession({tech:PICK.tech,field:PICK.field,feel:PICK.feel}));
+$("cRand").onclick=guard(()=>startSession({random:true}));
+$("cWeak").onclick=guard(()=>startSession({weak:true}));
+$("mAddT").onclick=()=>{$("mForm").hidden=false;$("mSay").focus();};
+$("mCancel").onclick=()=>{$("mForm").hidden=true;};
+$("mSave").onclick=()=>{const w=$("mWho").value.trim().slice(0,40)||"Người kia",s=$("mSay").value.trim().slice(0,400);
+  if(s.length<4){toast("Hãy chép câu họ nói nhé.");return;}
+  if((S.mine||[]).length>=30){toast("Đã đủ 30 tình huống, xóa bớt để thêm mới.");return;}
+  S.mine.unshift({w,s,t:$("mTech").value});save();$("mWho").value="";$("mSay").value="";$("mForm").hidden=true;renderMine();toast("Đã lưu tình huống ✍️");};
+$("sBack").onclick=guard(()=>{if(SS&&SS.at>0){SS.at--;renderStep();}});
+$("sQuit").onclick=e=>{const b=e.target;if(b.dataset.armed){stopRec();SS=null;show("home");renderHome();delete b.dataset.armed;b.textContent="Thoát";}
+  else{b.dataset.armed=1;b.textContent="Bấm lần nữa để thoát";setTimeout(()=>{delete b.dataset.armed;b.textContent="Thoát";},3000);}};
+$("fMinus").onclick=()=>{S.big=false;save();bigFont();}; $("fPlus").onclick=()=>{S.big=true;save();bigFont();};
+$("rAdd").onclick=()=>addReminder(+$("rHour").value);
+$("aOk").onclick=guard(async()=>{const k=$("aKey").value.trim();if(!k)return;$("aMsg").textContent="Đang kiểm tra…";
+  try{const r=await gas("api_admin",k);if(r&&r.ok){ADMIN=k;saveJ(AKEY,k);$("aMsg").textContent="";toast("Đã mở khu vực người tạo trang 🌈");renderJour();}
+    else $("aMsg").textContent="Mã quản trị chưa đúng.";}catch(e){$("aMsg").textContent="Lỗi: "+e.message;}});
+$("pOut").onclick=e=>{const b=e.target;if(!b.dataset.armed){b.dataset.armed=1;b.textContent="Bấm lần nữa để đăng xuất";return;}
+  setCode("");ST.status="";ST.mode="local";S=BLANK();saveJ(KEY,S);ADMIN="";saveJ(AKEY,"");route();};
+$("acBack").onclick=()=>{show("jour");renderJour();};
+$("acParse").onclick=guard(()=>{AC_PARSED=parseAcim($("acRaw").value,+$("acNum").value||0);renderParsed();});
+$("acViewBtn").onclick=guard(async()=>{const n=+$("acView").value;if(!n)return;const o=$("acViewOut");o.innerHTML=`<p class="small">Đang mở…</p>`;
+  try{const r=ACACHE[n]?{t:ACACHE[n].t,raw:ACACHE[n].raw}:await gas("api_acim_get",ADMIN,n);
+    o.innerHTML=r?`<div class="dcard" style="margin-top:10px"><div class="day">Bài ${n}</div><div class="ttl">${esc(r.t)}</div><div class="raw">${esc(r.raw)}</div></div>`:`<p class="small">Bài ${n} chưa có.</p>`;}
+  catch(e){o.innerHTML=`<div class="note">${esc(e.message)}</div>`;}});
+$("gLoginBtn").onclick=guard(async()=>{
+  const c=$("gCode").value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(!/^TT\d{4,6}$/.test(c)){$("gLoginMsg").textContent="Mã có dạng TT + 4 số, ví dụ TT2601.";return;}
+  $("gLoginBtn").disabled=true;$("gLoginBtn").textContent="Đang kiểm tra…";
+  try{const r=await login(c); if(!r){$("gLoginMsg").textContent="Không tìm thấy mã này. Kiểm tra lại, hoặc đăng ký mới.";} else route();}
+  catch(e){$("gLoginMsg").textContent="Chưa kết nối được, thử lại sau ít phút.";}
+  $("gLoginBtn").disabled=false;$("gLoginBtn").textContent="Vào luyện tập";});
+$("gRegBtn").onclick=guard(async()=>{
+  const n=$("gName").value.trim(); if(n.length<2){$("gRegMsg").textContent="Vui lòng nhập họ và tên.";return;}
+  $("gRegBtn").disabled=true;$("gRegBtn").textContent="Đang gửi…";
+  try{const r=await gas("api_register",n); setCode(r.code); ST.status=r.status; ST.name=r.name; S=BLANK(); S.name=lastName(r.name); saveJ(KEY,S); route();}
+  catch(e){$("gRegMsg").textContent=e.message||"Chưa gửi được, thử lại sau.";}
+  $("gRegBtn").disabled=false;$("gRegBtn").textContent="Đăng ký";});
+$("gWaitRe").onclick=guard(async()=>{ST.loading=true;showGate();try{await login(ST.code);}catch(e){}ST.loading=false;route();});
+$("gWaitOut").onclick=()=>{setCode("");ST.status="";route();};
+
+(async function init(){
+  route();
+  if(ONLINE&&ST.code){ try{await login(ST.code);}catch(e){ if(S.dates&&Object.keys(S.dates).length){ST.status=APPROVED;} } ST.loading=false; route(); }
+})();
+</script>
+</body>
+</html>
