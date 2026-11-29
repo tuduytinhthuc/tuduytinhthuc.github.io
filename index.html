@@ -219,6 +219,8 @@ details summary{cursor:pointer;color:var(--accent);font-size:15px;padding:6px 0}
       <p class="small">Mở trang bằng Safari → bấm nút Chia sẻ (ô vuông có mũi tên) → “Thêm vào MH chính” → Thêm. Làm vậy để Safari không tự xóa dữ liệu của bạn khi lâu không mở.</p></details>
     <details id="adminBox"><summary>Dành cho người tạo trang</summary>
       <p class="small">Mã quản trị giống chìa khóa riêng của người tạo trang. Nhập 1 lần trên máy này để mở mục “Bài ACIM của tôi” và “Nạp bài ACIM”. Ô này không phải chỗ dán bài.</p>
+      <button class="btn soft" id="aMail" style="width:100%;margin:4px 0 10px">📩 Gửi chìa khóa về email của tôi</button>
+      <p class="small">Thư chỉ gửi về email của người tạo trang. Mở thư trên điện thoại, bấm “Mở khóa trên máy này”, hoặc sao chép mã trong thư rồi dán vào ô dưới.</p>
       <input id="aKey" placeholder="Mã quản trị (dạng QT-…)" autocomplete="off" autocapitalize="characters">
       <div class="row" style="margin-top:8px"><button class="btn soft" id="aOk">Xác nhận</button></div>
       <p class="small" id="aMsg"></p></details>
@@ -855,6 +857,7 @@ const MOCKAPI={
   api_login(c){const u=MOCKDB.users[c];return u?{ok:true,code:c,name:u.name,status:u.status,state:u.status===APPROVED?u.state:"{}"}:{ok:false};},
   api_save(c,s){const u=MOCKDB.users[c];if(!u||u.status!==APPROVED)return {ok:false,status:u&&u.status};u.state=s;saveJ("ttt_mockdb",MOCKDB);return {ok:true};},
   api_admin(k){return {ok:k==="QT-THU"};},
+  api_mail_admin(){return {ok:true};},
   api_acim_list(k){if(k!=="QT-THU")throw new Error("Sai mã quản trị.");return Object.keys(MOCKDB.acim).map(n=>({n:+n,t:MOCKDB.acim[n].t}));},
   api_acim_get(k,n){if(k!=="QT-THU")throw new Error("Sai mã quản trị.");const x=MOCKDB.acim[n];return x?{n:+n,t:x.t,raw:x.raw}:null;},
   api_acim_save(k,items,mode){if(k!=="QT-THU")throw new Error("Sai mã quản trị.");let saved=0,skipped=0;
@@ -1357,6 +1360,16 @@ $("rAdd").onclick=()=>addReminder(+$("rHour").value);
 $("aOk").onclick=guard(async()=>{const k=$("aKey").value.trim();if(!k)return;$("aMsg").textContent="Đang kiểm tra…";
   try{const r=await gas("api_admin",k);if(r&&r.ok){ADMIN=k;saveJ(AKEY,k);$("aMsg").textContent="";toast("Đã mở khu vực người tạo trang 🌈");renderJour();}
     else $("aMsg").textContent="Mã quản trị chưa đúng.";}catch(e){$("aMsg").textContent="Lỗi: "+e.message;}});
+$("aMail").onclick=guard(async()=>{const b=$("aMail");b.disabled=true;b.textContent="Đang gửi…";
+  try{await gas("api_mail_admin");b.textContent="✅ Đã gửi, mở Gmail nhé";toast("Đã gửi chìa khóa về email của người tạo trang 📩",3500);}
+  catch(e){b.disabled=false;b.textContent="📩 Gửi chìa khóa về email của tôi";$("aMsg").textContent=e.message;}});
+async function unlockFromLink(){
+  const m=location.hash.match(/^#qt=([^&]+)/); if(!m) return;
+  const k=decodeURIComponent(m[1]); history.replaceState(null,"",location.pathname+location.search);
+  try{const r=await gas("api_admin",k);
+    if(r&&r.ok){ADMIN=k;saveJ(AKEY,k);toast("Đã mở khóa khu người tạo trang 🌈",3500);if(!$("jour").hidden)renderJour();else if(!$("home").hidden)renderHome();}
+    else toast("Chìa khóa trong link đã cũ. Hãy gửi lại thư mới.",4000);}catch(e){toast("Chưa kết nối được, thử mở lại link sau.",4000);}
+}
 $("pOut").onclick=e=>{const b=e.target;if(!b.dataset.armed){b.dataset.armed=1;b.textContent="Bấm lần nữa để đăng xuất";return;}
   setCode("");ST.status="";ST.mode="local";S=BLANK();saveJ(KEY,S);ADMIN="";saveJ(AKEY,"");route();};
 $("acBack").onclick=()=>{show("jour");renderJour();};
@@ -1383,6 +1396,7 @@ $("gWaitOut").onclick=()=>{setCode("");ST.status="";route();};
 
 (async function init(){
   route();
+  unlockFromLink();
   if(ONLINE&&ST.code){ try{await login(ST.code);}catch(e){ if(S.dates&&Object.keys(S.dates).length){ST.status=APPROVED;} } ST.loading=false; route(); }
 })();
 </script>
