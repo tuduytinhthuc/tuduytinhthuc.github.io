@@ -67,6 +67,10 @@ label{display:block;margin:10px 0 4px;font-weight:600;font-size:15px}
 .model{border-left:4px solid var(--plum);background:#FFF7F8;border-radius:0 12px 12px 0;padding:9px 12px;margin:8px 0;font-size:16px}
 .check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-weight:400;margin:0}
 .check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.gbtn{border:1.5px solid var(--line);background:var(--surface);border-radius:16px;padding:10px 6px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--text)}
+.gbtn .gi{font-size:24px} .gbtn b{font-size:16px} .gbtn .gq{font-size:12.5px;color:var(--muted);line-height:1.3}
+.gbtn.on{border-color:var(--plum);background:var(--plum-soft)} .gbtn.on b{color:var(--plum-dark)}
 .opt{display:block;width:100%;text-align:left;margin:6px 0;border-radius:14px}
 .opt.right{background:var(--ok-soft);border-color:#9DB8A4} .opt.wrong{background:var(--plum-soft);border-color:#DDB0BE}
 .steps{display:flex;gap:6px;margin:4px 0 12px}
@@ -214,7 +218,8 @@ details summary{cursor:pointer;color:var(--accent);font-size:15px;padding:6px 0}
     <details><summary>Đưa app ra màn hình chính iPhone</summary>
       <p class="small">Mở trang bằng Safari → bấm nút Chia sẻ (ô vuông có mũi tên) → “Thêm vào MH chính” → Thêm. Làm vậy để Safari không tự xóa dữ liệu của bạn khi lâu không mở.</p></details>
     <details id="adminBox"><summary>Dành cho người tạo trang</summary>
-      <input id="aKey" placeholder="Mã quản trị" autocomplete="off">
+      <p class="small">Mã quản trị giống chìa khóa riêng của người tạo trang. Nhập 1 lần trên máy này để mở mục “Bài ACIM của tôi” và “Nạp bài ACIM”. Ô này không phải chỗ dán bài.</p>
+      <input id="aKey" placeholder="Mã quản trị (dạng QT-…)" autocomplete="off" autocapitalize="characters">
       <div class="row" style="margin-top:8px"><button class="btn soft" id="aOk">Xác nhận</button></div>
       <p class="small" id="aMsg"></p></details>
     <div class="row" style="margin-top:10px"><button class="btn" id="pOut" hidden>Đăng xuất</button></div>
@@ -791,6 +796,29 @@ SCEN.push(
    m: ["Tối nay em không ở lại được ạ. Sáng mai 7 giờ em làm phần này."], y: "Lặp lại đúng câu cũ, cùng giọng. Không thêm lý do mới, không cáu." }
 );
 
+/* Chấm phần "gọi tên chiêu" (bài Nhận diện). al = các cách gọi được chấp nhận; gan = chiêu gần giống (gọi vậy là gần đúng) */
+const CHIEU = {
+  luachongia: { n: "Lựa chọn giả", al: ["lựa chọn giả", "chọn giả", "lựa chọn kép", "hai lựa chọn", "double bind"], gan: ["giadinh"], w: "Hai lựa chọn đưa ra đều là “đồng ý”, quyền nói “chưa” bị giấu đi." },
+  giadinh: { n: "Câu cài sẵn giả định", al: ["giả định", "cài sẵn", "cài cắm", "tiền giả định", "mặc định"], gan: ["luachongia"], w: "Câu hỏi coi như một việc chưa ai thống nhất là chuyện đã chốt." },
+  khancap: { n: "Khẩn cấp giả", al: ["khẩn cấp", "gấp gáp", "hối thúc", "áp lực thời gian", "khan hiếm"], gan: [], w: "Tạo cảm giác phải quyết ngay để mình không kịp suy nghĩ." },
+  nhanmoho: { n: "Nhãn mơ hồ", al: ["nhãn mơ hồ", "dán nhãn", "gán nhãn", "chụp mũ"], gan: [], w: "Một lời đánh giá chung chung, không chỉ ra việc cụ thể." },
+  aicung: { n: "Ai cũng vậy", al: ["ai cũng", "số đông", "đám đông", "bầy đàn", "tâm lý đám đông"], gan: [], w: "Dùng sức ép số đông thay cho lý lẽ." },
+  khengiao: { n: "Khen để giao việc", al: ["khen để giao", "khen", "nịnh", "tâng bốc"], gan: [], w: "Lời khen làm mình khó từ chối việc đi kèm." },
+  aynay: { n: "Gây áy náy, mắc nợ", al: ["áy náy", "mắc nợ", "kể ơn", "ân tình", "cảm giác có lỗi", "tội lỗi"], gan: [], w: "Nhắc ơn cũ để mình thấy phải trả bằng việc này." },
+  taptthe: { n: "Vì tập thể", al: ["vì tập thể", "tập thể", "cái chung", "hy sinh"], gan: ["aynay"], w: "Dùng giá trị chung để đè lên quyền lợi và giới hạn của mình." },
+  phunhan: { n: "Phủ nhận điều đã nói", al: ["phủ nhận", "chối bỏ", "chối đã nói", "gaslight", "gaslighting", "thao túng tâm lý", "lật lọng"], gan: ["daovai"], w: "Khiến mình nghi ngờ trí nhớ của chính mình." },
+  daovai: { n: "Đảo vai, đổ lỗi ngược", al: ["đảo vai", "đổ lỗi", "nạn nhân", "darvo", "đổ ngược"], gan: ["phunhan"], w: "Người gây chuyện chuyển sang đóng vai bị tổn thương." }
+};
+const CHIEU_CN = { x1: "luachongia", x2: "giadinh", x3: "khancap", x4: "aicung", x5: "khengiao", x6: "phunhan", x7: "aynay", x8: "daovai" };
+SCEN.forEach(s => { if (CHIEU_CN[s.id]) s.cn = CHIEU_CN[s.id]; });
+
+/* "Soi gương 3T" – thay cho 4 ô tự kiểm */
+const GUONG = [
+  { k: "trung", ic: "🎯", n: "Trúng", q: "Đúng chiêu, đúng kỹ thuật của bài chưa?" },
+  { k: "that", ic: "💬", n: "Thật", q: "Ngoài đời mình có nói đúng câu này không?" },
+  { k: "tute", ic: "🤍", n: "Tử tế", q: "Người nghe thấy được tôn trọng, không bị ép?" }
+];
+
 </script>
 <script>
 /* ===================== CẤU HÌNH & LƯU TRỮ ===================== */
@@ -1122,24 +1150,45 @@ function lint(text,tech){
   });
   return out;
 }
+LINT_NAME.chieu="Gọi chưa đúng tên chiêu";
+function chieuCheck(text,cn){
+  const noAcc=!HAS_ACC.test(text), T=tok(text,noAcc), want=CHIEU[cn];
+  let best=null;
+  Object.entries(CHIEU).forEach(([k,c])=>c.al.forEach(al=>{const p=T.indexOf(tok(al,noAcc));if(p>=0&&(!best||p<best.p))best={k,p,al};}));
+  const why=`Đây là <b>${esc(want.n)}</b>: ${esc(want.w)}`;
+  let r;
+  if(!best) r={ok:false,html:`Bạn chưa gọi tên chiêu. ${why}`};
+  else if(best.k===cn) r={ok:true,html:`Gọi đúng tên chiêu: <b>${esc(want.n)}</b> 👏`};
+  else if(want.gan.includes(best.k)) r={ok:false,html:`Gần đúng. Bạn gọi là “${esc(CHIEU[best.k].n)}”, câu này cũng có phần đó, nhưng tên chính xác hơn là <b>${esc(want.n)}</b>: ${esc(want.w)}`};
+  else r={ok:false,html:`Chưa đúng chiêu. Bạn gọi là “${esc(CHIEU[best.k].n)}”. ${why}`};
+  const rest=best?T.replace(tok(best.al,noAcc)," "):T;
+  if(rest.replace(/\s/g,"").length<15){ r.html+=`<br>Bạn mới gọi tên chiêu, còn thiếu câu đáp giữ ranh giới.`; r.ok=false; }
+  return r;
+}
 function checkAnswer(s,a,again){
   const R=$("res");
   if(a.text.replace(/\s/g,"").length<12){
     R.innerHTML=`<div class="note"><b>Chưa đối chiếu.</b> Câu trả lời còn quá ngắn để soi. Hãy viết trọn một câu bạn thật sự sẽ nói.</div>`; return;
   }
   const notes=lint(a.text,s.t);
-  if(!again&&!a.checked){ notes.forEach(L=>{S.errs[L.k]=(S.errs[L.k]||0)+1;}); SS.notes+=notes.length; }
+  const ch=s.cn?chieuCheck(a.text,s.cn):null;
+  if(!again&&!a.checked){ notes.forEach(L=>{S.errs[L.k]=(S.errs[L.k]||0)+1;}); if(ch&&!ch.ok)S.errs.chieu=(S.errs.chieu||0)+1; SS.notes+=notes.length; }
   a.checked=true;
   const models=s.mine?`<div class="box" style="background:var(--surface2)"><b>Đây là tình huống của bạn</b> nên không có câu mẫu. Đối chiếu theo các bước:<ol style="padding-left:20px">${TECH[s.t].c.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`
     :`<b>Vài cách nói khác để tham khảo</b>${s.m.map(x=>`<div class="model">${esc(x)}</div>`).join("")}<p class="small">${esc(s.y)}</p>`;
-  R.innerHTML=`<div style="margin-top:12px">${notes.length?`<b>Gợi ý nhẹ</b>${notes.map(L=>`<div class="note">${esc(L.n)}</div>`).join("")}`
-      :`<div class="good">Mình không thấy lỗi quen nào trong câu của bạn 🌿</div>`}
+  const chHTML=ch?`<div class="${ch.ok?"good":"note"}">${ch.html}</div>`:"";
+  const lintHTML=notes.length?`<b>Gợi ý nhẹ</b>${notes.map(L=>`<div class="note">${esc(L.n)}</div>`).join("")}`
+      :(ch&&!ch.ok?"":`<div class="good">Chưa thấy lỗi quen nào 🌿 Máy chỉ soi được vài lỗi hay gặp, bạn so thêm với cách nói mẫu bên dưới nhé.</div>`);
+  R.innerHTML=`<div style="margin-top:12px">${chHTML}${lintHTML}
     ${models}
-    <b>Tự soi câu của mình</b>
-    ${CHECKS.map((c,i)=>`<label class="check"><input type="checkbox" data-i="${i}" ${a.ticks[i]?"checked":""}> ${esc(c)}</label>`).join("")}
+    <b>🪞 Soi gương 3T</b><p class="small" style="margin-top:2px">Chạm vào chữ T mà câu của bạn đã đạt.</p>
+    <div class="g3">${GUONG.map((g,i)=>`<button class="gbtn${a.ticks[i]?" on":""}" data-i="${i}"><span class="gi">${g.ic}</span><b>${esc(g.n)}</b><span class="gq">${esc(g.q)}</span></button>`).join("")}</div>
+    <p class="small" id="gSum"></p>
     <div class="row" style="margin-top:8px"><button class="btn" id="rw">✏️ Viết lại</button><button class="btn" id="dis">Mình nhìn khác</button></div>
     <button class="btn main" id="nx" style="margin-top:8px">Tiếp ›</button></div>`;
-  R.querySelectorAll("input[type=checkbox]").forEach(x=>x.onchange=()=>{a.ticks[+x.dataset.i]=x.checked;});
+  const gSum=()=>{const n=a.ticks.filter(Boolean).length;$("gSum").textContent=n===3?"Đủ 3T 🌸 Câu này đã vững.":n?`Đạt ${n}/3. Chưa đủ 3T thì bài sẽ vào mục Ôn chỗ hay vấp, bấm Viết lại để thử lần nữa.`:"";};
+  R.querySelectorAll(".gbtn").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;a.ticks[i]=!a.ticks[i];b.classList.toggle("on",a.ticks[i]);gSum();});
+  gSum();
   $("rw").onclick=()=>{$("ans").focus();$("ans").scrollIntoView({block:"center"});};
   $("dis").onclick=()=>{a.disagree=true;toast("Cảm ơn bạn. Cách của bạn vẫn được tôn trọng 👍");};
   $("nx").onclick=guard(()=>{
